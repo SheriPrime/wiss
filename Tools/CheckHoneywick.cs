@@ -91,16 +91,18 @@ namespace Honeywick
             var bag=Find<InventoryController>();
             var stalls=life.GetComponentsInChildren<MarketCounter>().OrderByDescending(s=>s.bakery).ToArray();
             int coins=GameSession.Coins;
-            bag.AddItem(4,1);int count=bag.Model.Count(1);
+            bag.AddItem(4,1);bag.AddItem(1,1);int count=bag.Model.Count(MarketCounter.Sugar);
             foreach(var counter in stalls)
             {
                 body.position=(Vector2)counter.transform.position+Vector2.down*.62f;
                 await Task.Delay(125);
                 Require(body.GetComponent<PlayerInteraction>().eKeyPrompt.activeSelf,"Counter prompt");
                 counter.Interact();await Task.Delay(100);
-                Require(counter.panel.IsOpen,"Market");counter.panel.buttons[0].onClick.Invoke();counter.panel.Close();
+                Require(counter.panel.IsOpen,"Market");counter.panel.buttons[0].onClick.Invoke();
+                if(counter.bakery){await Task.Delay(100);counter.panel.buttons[1].onClick.Invoke();}
+                counter.panel.Close();
             }
-            Require(bag.Model.Count(1)==count+1&&GameSession.Coins==coins,"Trading");
+            Require(bag.Model.Count(MarketCounter.Sugar)==count+1&&GameSession.Coins==coins,"Trading");
             body.position=new Vector2(15.5f,-6.5f);
             await Task.Delay(120);
             var farm=Find<TilemapFarming>();

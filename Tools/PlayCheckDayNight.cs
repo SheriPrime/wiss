@@ -76,7 +76,7 @@ public static class PlayCheckDayNight
         var furnace=Find<CakeFurnace>();
         var catalog=MilkMoon.MilkMoonAssets.Load();
         var bag=new InventoryModel(MilkMoon.MilkMoonRewards.Data.inventoryCapacity);
-        foreach(int id in new[]{1,3,catalog.milkId,catalog.wheatId,CocoaCave.CocoaCaveSession.Pod})
+        foreach(int id in new[]{1,3,catalog.milkId,catalog.wheatId,CocoaCave.CocoaCaveSession.Pod,Honeywick.MarketCounter.Sugar})
             Check(bag.TryAdd(id,1,catalog.StackLimit(id)),"Baking ingredients");
         GameSession.Data.inventoryItems=bag.Snapshot();
         furnace.Interact();
