@@ -34,6 +34,25 @@ namespace SunriseNest
             if(!EditorSceneManager.SaveScene(scene))throw new Exception("Could not save SunriseNest");
             return "Saved three editable layouts, coop, actors, effects, audio and HUD";
         }
+        public static void AssignHen(SunriseNestGameManager game,SunriseView view)
+        {
+            view.henPoses=AssetDatabase.LoadAssetAtPath<Honeywick.VillagePoses>(VillageRoamerEditor.PosePath("chicken"));
+            view.hen.sprite=view.henPoses.idle[0];
+            view.hen.flipX=true;
+            view.hen.transform.localScale=Vector3.one*2.5f;
+            game.panel.portrait.sprite=AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Project/Art/Sprites/Characters/Chicken/FacesetWhite.png");
+        }
+
+        public static void UpdateHen()
+        {
+            var scene=SceneManager.GetActiveScene();
+            if(Application.isPlaying||scene.isDirty||scene.name!="SunriseNest")throw new Exception("Open saved SunriseNest");
+            var game=Object.FindAnyObjectByType<SunriseNestGameManager>();
+            AssignHen(game,game.view);
+            EditorSceneManager.MarkSceneDirty(scene);
+            EditorSceneManager.SaveScene(scene);
+        }
+
         void Import()
         {
             var factory=new SpriteDataProviderFactories();
@@ -110,7 +129,7 @@ namespace SunriseNest
         {
             Import();
             view=game.view=game.gameObject.AddComponent<SunriseView>();
-            view.eggs=sprites["egg_sheet"];view.chicks=sprites["chick_sheet"];view.hens=sprites["hen_sheet"];
+            view.eggs=sprites["egg_sheet"];view.chicks=sprites["chick_sheet"];
             view.plates=sprites["mirror_sheet"];view.edges=sprites["mirror_outline_sheet"];
             view.sparkles=sprites["jar_glint"];view.puffs=sprites["hatch_puff"];
             var coop=Group("Coop");
@@ -128,7 +147,7 @@ namespace SunriseNest
             view.pool.transform.localScale=new Vector3(2.6f,1.6f,1);
             view.pool.color=new Color(1,1,1,.32f);
             view.hen=Place(coop,"Hen","hen_sheet",5,10.6f,1);
-            view.hen.transform.localScale=Vector3.one*1.25f;
+            AssignHen(game,view);
             var walls=Group("Walls",coop);
             Solid(Group("North",walls,0,3.1f),31,1);
             Solid(Group("South",walls,0,-8.6f),31,1);
@@ -170,7 +189,6 @@ namespace SunriseNest
                 source.volume=0;
                 return source;
             }).ToArray();
-            game.panel.portrait.sprite=Frame("hen_portrait");
             foreach(var button in game.panel.buttons)
             {
                 button.image.sprite=shared.card;

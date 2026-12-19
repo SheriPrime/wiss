@@ -4163,13 +4163,6 @@ MonoBehaviour:
   - {fileID: -1943791271, guid: 6cd36e7119ba5ffd5a6ce9bf49b7e4f7, type: 3}
   - {fileID: -833873949, guid: 6cd36e7119ba5ffd5a6ce9bf49b7e4f7, type: 3}
   - {fileID: 1609125507, guid: 6cd36e7119ba5ffd5a6ce9bf49b7e4f7, type: 3}
-  hens:
-  - {fileID: 1497932916, guid: a9701f2404c62ecbb9d1b51b7e60fe54, type: 3}
-  - {fileID: 2099561762, guid: a9701f2404c62ecbb9d1b51b7e60fe54, type: 3}
-  - {fileID: -1615438121, guid: a9701f2404c62ecbb9d1b51b7e60fe54, type: 3}
-  - {fileID: -1304554387, guid: a9701f2404c62ecbb9d1b51b7e60fe54, type: 3}
-  - {fileID: 150995155, guid: a9701f2404c62ecbb9d1b51b7e60fe54, type: 3}
-  - {fileID: 737704185, guid: a9701f2404c62ecbb9d1b51b7e60fe54, type: 3}
   plates:
   - {fileID: 785428954, guid: 9bb8da1e9c8036b1c9e48b65cd3323bf, type: 3}
   - {fileID: 639391851, guid: 9bb8da1e9c8036b1c9e48b65cd3323bf, type: 3}
@@ -4231,6 +4224,7 @@ MonoBehaviour:
   - {fileID: 1530763630, guid: 36033a906ff59cbd7b62bff7ed513fd4, type: 3}
   - {fileID: -169708040, guid: 36033a906ff59cbd7b62bff7ed513fd4, type: 3}
   - {fileID: 1375681145, guid: 36033a906ff59cbd7b62bff7ed513fd4, type: 3}
+  henPoses: {fileID: 11400000, guid: 0407a5ebe3d26648cbbe292d9bbd4ace, type: 2}
   sunTravel: {x: 2.25, y: 1.2}
 --- !u!1 &301957826
 GameObject:
@@ -9792,7 +9786,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 24707aafa0edd10159a766e3add9ea08, type: 3}
+  m_Sprite: {fileID: 3846301084710828275, guid: a138ddec2ac2a3a0389c6b47d2408f8f, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -26684,7 +26678,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 10.6, y: 1, z: 0}
-  m_LocalScale: {x: 1.25, y: 1.25, z: 1.25}
+  m_LocalScale: {x: 2.5, y: 2.5, z: 2.5}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1743974190}
@@ -26738,9 +26732,9 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 5
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 1497932916, guid: a9701f2404c62ecbb9d1b51b7e60fe54, type: 3}
+  m_Sprite: {fileID: -1631575952161065967, guid: 0407a5ebe3d26648cbbe292d9bbd4ace, type: 2}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 0
+  m_FlipX: 1
   m_FlipY: 0
   m_DrawMode: 0
   m_Size: {x: 2, y: 2}

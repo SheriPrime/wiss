@@ -9,7 +9,8 @@ namespace SunriseNest
         public RoundLayout[] rounds;
         public SpriteRenderer room,sky,disc,hen,shadow,pool;
         public SpriteRenderer[] beams,dust,dots;
-        public Sprite[] eggs,chicks,hens,plates,edges,sparkles,puffs;
+        public Sprite[] eggs,chicks,plates,edges,sparkles,puffs;
+        public Honeywick.VillagePoses henPoses;
         public Vector2 sunTravel=new Vector2(2.25f,1.2f);
         Vector3 discStart;
         RoundLayout active;
@@ -38,8 +39,10 @@ namespace SunriseNest
             Alpha(sky,progress);
             Alpha(pool,gain*.32f*sunlight);
             disc.transform.localPosition=discStart+(Vector3)(sunTravel*progress);
-            hen.sprite=hens[count==nests.Length||game.State==SunriseNestGameManager.Phase.Result?4:
-                count>0?3:Mathf.Repeat(t,4)<.4f?1:2];
+            bool happy=count==nests.Length||game.State==SunriseNestGameManager.Phase.Result;
+            // Peck while waiting, watch the lit eggs, then shuffle in celebration.
+            int idle=(count==0&&t%2.6f<1.1f?1:0)+(t%3.7f<.14f?2:0);
+            hen.sprite=happy?henPoses.side[(int)(t*9)%henPoses.side.Length]:henPoses.idle[idle];
             shadow.enabled=false;
             foreach(var cloud in game.Round.cloudEvents)
             {
