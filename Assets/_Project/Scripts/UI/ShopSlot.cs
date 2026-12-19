@@ -1,3 +1,4 @@
+using Honeywick;
 using TMPro;
 using UnityEngine;
 
@@ -16,11 +17,15 @@ public class ShopSlot : MonoBehaviour
         var button = GetComponent<UnityEngine.UI.Button>();
         if (button != null) button.onClick.AddListener(Buy);
     }
-    public void updatePriceDisplay() { if (priceText != null) priceText.text = Mathf.Max(0, itemPrice).ToString(); }
+    public void updatePriceDisplay()
+    {
+        itemPrice = MarketCounter.SugarPrice;
+        if (priceText) priceText.text = OffersSugar ? itemPrice.ToString() : "";
+    }
+    bool OffersSugar => isShopSlot && currentItem && currentItem.TryGetComponent<Item>(out var item)
+                        && item.itemID == MarketCounter.Sugar;
     public void Buy()
     {
-        var item = currentItem != null ? currentItem.GetComponent<Item>() : null;
-        if (!isShopSlot || GameplayState.Transitioning || item == null || inventory == null || itemPrice < 0 || GameSession.Coins < itemPrice) return;
-        if (inventory.AddItem(item.itemID, item.quantity)) GameSession.TrySpendCoins(itemPrice);
+        if (OffersSugar && inventory && !GameplayState.WorldInputBlocked) MarketCounter.BuySugar(inventory);
     }
 }

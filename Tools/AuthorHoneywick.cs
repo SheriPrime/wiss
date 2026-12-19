@@ -367,10 +367,26 @@ namespace Honeywick
             g.transform.position=new Vector3(x,y,0);
             return g;
         }
+        // Raised scenery covers the player. Keep roofs above the trees behind them,
+        // and attached details above their buildings. Ground art retains its own order.
+        static int? WalkBehindOrder(string id) => id switch
+        {
+            "roses" => 5,
+            "apple" => 6,
+            "bakery" or "hall" or "flowers" or "cottage" or "inn" or "post" or "hearth" or "mill" => 7,
+            "sails" or "smoke" or "produce" or "breads" or "fountain" or "bench" or "fence" => 8,
+            "drop" or "flags" => 9,
+            "lamp" => 11,
+            "mailbox" or "board" or "sign" or "wings" => 10,
+            _ => null
+        };
         static SpriteRenderer Draw(string id,float x,float bottom,int order=4,float scale=1,Transform parent=null)
         {
             var s=Obj(id,x,bottom+sprites[id].rect.height*scale/32,parent).AddComponent<SpriteRenderer>();
-            s.sprite=sprites[id];s.sortingLayerName="foreground";s.sortingOrder=order;
+            s.sprite=sprites[id];
+            int? depth=WalkBehindOrder(id);
+            s.sortingLayerName=depth.HasValue ? "walkBehind" : "foreground";
+            s.sortingOrder=depth ?? order;
             s.transform.localScale=Vector3.one*scale;
             return s;
         }
@@ -533,10 +549,10 @@ namespace Honeywick
             for(int i=0;i<3;i++)for(int j=0;j<4;j++)
                 Draw("wheat",19.2f+i*.62f,-5.7f-j*.785f,4+j,.82f);
             Local("miller","Oat",19.4f,-10.15f,"Seeds go in the dark soil by the mill.","Stand on a plot and press E to plant.");
-            Local("baker","Bram",37.75f,-7.44f,"I saved a warm roll for the postie.","The bakery is by the clock tower.");
+            Local("baker","Bram",37.75f,-7.44f,"I saved a warm roll for the postie.","Sell spare ingredients at my counter by the clock tower.");
             Local("clerk","Pip",33.7f,-11.22f,"Letters for the whole island!","The bridge home is northwest of here.");
             Local("gardener","Fern",40.35f,-.15f,"These roses love the sea breeze.","The pond is just past the bread stall.");
-            Local("vendor","Clover",23.55f,-7.46f,"Apples from our little orchard!","Take the path north to the clock tower.");
+            Local("vendor","Clover",23.55f,-7.46f,"A bag of sugar costs five coins.","Need coins? Sell spare ingredients at the bakery by the clock tower.");
             var berth=Obj("Ferry timetable",52.4f,-10);
             Talk(berth,"berth","Ferry board",new[]{"The ferry waits for calmer water.","Market day is every day in Honeywick."},sprites["boat"]);
             var sign=Obj("Village directory",30.5f,-2.35f);

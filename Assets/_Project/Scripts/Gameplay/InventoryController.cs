@@ -59,11 +59,12 @@ public class InventoryController : MonoBehaviour
     }
     public void SwapSlots(int from, int to) { if (Model.Swap(from, to)) Refresh(); }
     public List<InventorySaveData> GetInventoryItems() => Model.Snapshot();
-    public void SetInventoryItems(List<InventorySaveData> saved)
+    public void SetInventoryItems(List<InventorySaveData> saved, bool notify = false)
     {
         Initialize();
         model.Restore(saved, id => itemDictionary != null ? itemDictionary.GetItem(id)?.maxStack ?? 0 : 0);
         Refresh();
+        if (notify) Changed?.Invoke();
     }
     void Refresh()
     {

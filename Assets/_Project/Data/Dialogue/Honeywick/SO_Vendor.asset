@@ -15,10 +15,10 @@ MonoBehaviour:
   npcName: Clover
   npcPortrait: {fileID: 21300000, guid: 7067e7bc2bcb0073a934e76640cdeb0d, type: 3}
   lines:
-  - text: Apples from our little orchard!
+  - text: A bag of sugar costs five coins.
     speaker: 0
     autoAdvance: 0
-  - text: Take the path north to the clock tower.
+  - text: Need coins? Sell spare ingredients at the bakery by the clock tower.
     speaker: 0
     autoAdvance: 0
   dialogueLines: []

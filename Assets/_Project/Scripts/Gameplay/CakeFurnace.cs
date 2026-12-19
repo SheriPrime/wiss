@@ -81,6 +81,7 @@ public sealed class CakeFurnace : MonoBehaviour, IInteractable
             if (bag.Count(Egg) == 0) missing.Add("egg");
             if (bag.Count(catalog.milkId) == 0) missing.Add("milk");
             if (bag.Count(catalog.wheatId) == 0) missing.Add("wheat");
+            if (bag.Count(Honeywick.MarketCounter.Sugar) == 0) missing.Add("sugar (5 coins at the farm stall)");
             if (bag.Count(cocoa) == 0) missing.Add("cocoa or chocolate");
             if (missing.Count > 0)
                 Show("Still need " + string.Join(", ", missing));
@@ -90,6 +91,7 @@ public sealed class CakeFurnace : MonoBehaviour, IInteractable
                 bag.TryRemoveItem(catalog.milkId, 1);
                 bag.TryRemoveItem(catalog.wheatId, 1);
                 bag.TryRemoveItem(cocoa, 1);
+                bag.TryRemoveItem(Honeywick.MarketCounter.Sugar, 1);
                 Data.cakeReadyUtcTicks = DateTime.UtcNow.AddSeconds(BakeSeconds).Ticks;
                 messageUntil = 0;
             }

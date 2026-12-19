@@ -46,7 +46,7 @@ public sealed class BirthdayMorning : MonoBehaviour
         new(3.2f, Pose.Still, 1.5f,-1.49f,1, 1.5f,-.24f,2.89f, "And not one friend to sing with me."),
         new(3.1f, Pose.Droop, 1.5f,-1.49f,0, 1.5f,-1.29f,1.65f, "I wish someone would sing the first line."),
         new(2.8f, Pose.Hop, 1.5f,-1.49f,0, 1.5f,-1.39f,1.7f, "Maybe I could ask someone in town!"),
-        new(3.3f, Pose.Still, 1.5f,-1.49f,2, .88f,-.84f,3.46f, "First, some firewood. Then wheat, milk, eggs and cocoa."),
+        new(3.3f, Pose.Still, 1.5f,-1.49f,2, .88f,-.84f,3.46f, "Firewood, wheat, milk, eggs, cocoa... and sugar!"),
         new(.72f, Pose.Walk, .5f,-1.49f,2, .67f,-1.35f,3.1f),
         new(2.2f, Pose.Walk, .5f,-4.25f,0, .5f,-3.31f,2.28f, "And a friend to share the first slice.")
     };

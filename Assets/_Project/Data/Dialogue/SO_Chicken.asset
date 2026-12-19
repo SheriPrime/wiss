@@ -18,7 +18,7 @@ MonoBehaviour:
   - text: Happy birthday! Baking a cake today?
     speaker: 0
     autoAdvance: 1
-  - text: The farm stall in Honeywick sells fresh eggs for two coins each.
+  - text: Come back at dawn or during the day to earn eggs at Sunrise Nest.
     speaker: 0
     autoAdvance: 0
   dialogueLines: []

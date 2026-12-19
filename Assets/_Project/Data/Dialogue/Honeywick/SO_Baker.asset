@@ -18,7 +18,7 @@ MonoBehaviour:
   - text: I saved a warm roll for the postie.
     speaker: 0
     autoAdvance: 0
-  - text: The bakery is by the clock tower.
+  - text: Sell spare ingredients at my counter by the clock tower.
     speaker: 0
     autoAdvance: 0
   dialogueLines: []
