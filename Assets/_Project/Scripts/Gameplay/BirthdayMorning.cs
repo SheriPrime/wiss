@@ -40,15 +40,22 @@ public sealed class BirthdayMorning : MonoBehaviour
         new(.82f, Pose.Walk, .66f,1.43f,0, .28f,1.99f,1.84f),
         new(3.4f, Pose.Still, .66f,1.43f,2, .08f,1.98f,1.57f, "No milk. No eggs. Not a speck of cocoa."),
         new(1.65f, Pose.Walk, -2.04f,.74f,2, -1.93f,1.58f,2.17f),
-        new(3.4f, Pose.Still, -2.04f,.74f,1, -2.04f,1.61f,2.04f, "The fire's out, too. I can't bake in a cold stove."),
+        new(3.4f, Pose.Still, -2.04f,.74f,1, -2.04f,1.61f,2.04f, "The stove's cold. I'll need firewood, too."),
         new(1.5f, Pose.Walk, -.36f,-1.49f,0, .47f,-.24f,2.84f),
         new(1.45f, Pose.Walk, 1.5f,-1.49f,3, 1.5f,-.24f,2.89f, "Four chairs..."),
-        new(3.2f, Pose.Still, 1.5f,-1.49f,1, 1.5f,-.24f,2.89f, "And not one friend to sing with me."),
-        new(3.1f, Pose.Droop, 1.5f,-1.49f,0, 1.5f,-1.29f,1.65f, "I wish someone would sing the first line."),
-        new(2.8f, Pose.Hop, 1.5f,-1.49f,0, 1.5f,-1.39f,1.7f, "Maybe I could ask someone in town!"),
-        new(3.3f, Pose.Still, 1.5f,-1.49f,2, .88f,-.84f,3.46f, "Firewood, wheat, milk, eggs, cocoa... and sugar!"),
-        new(.72f, Pose.Walk, .5f,-1.49f,2, .67f,-1.35f,3.1f),
-        new(2.2f, Pose.Walk, .5f,-4.25f,0, .5f,-3.31f,2.28f, "And a friend to share the first slice.")
+        new(2.8f, Pose.Still, 1.5f,-1.49f,1, 1.5f,-.24f,2.89f, "One for me. Three for..."),
+        new(3.1f, Pose.Droop, 1.5f,-1.49f,0, 1.5f,-1.29f,1.65f, "I wish I had someone to sing with."),
+        new(3.6f, Pose.Still, 1.5f,-1.49f,2, .88f,-.84f,3.46f, "Wheat, milk, an egg, cocoa and sugar..."),
+        new(1.05f, Pose.Walk, .5f,-1.49f,2, .67f,-1.35f,3.1f),
+        new(2.5f, Pose.Still, .5f,-1.49f,0, .5f,-1.49f,1.84f, "Where do I even start?"),
+        new(2.9f, Pose.Hop, .5f,-1.49f,0, .5f,-1.49f,1.65f, "Oh! The village bulletin board!"),
+        new(3.8f, Pose.Still, .5f,-1.49f,0, .5f,-2.03f,2.45f, "The neighbors pin up notes when they need a hand."),
+        new(1.45f, Pose.Walk, .5f,-3.48f,0, .5f,-2.57f,2.54f),
+        new(3.5f, Pose.Still, .5f,-3.48f,0, .5f,-3.12f,1.86f, "I could earn ingredients and coins for sugar!"),
+        // Look back at the empty chairs before heading outside.
+        new(3.4f, Pose.Still, .5f,-3.48f,1, 1.06f,-1.62f,4.15f, "And invite someone over for the first slice!"),
+        new(2.3f, Pose.Still, .5f,-3.48f,0, .5f,-3.12f,2.28f, "First stop, the bulletin board!"),
+        new(.86f, Pose.Walk, .5f,-4.25f,0, .5f,-3.31f,2.28f)
     };
 
     SpriteRenderer actor;

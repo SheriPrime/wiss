@@ -1,0 +1,436 @@
+fileFormatVersion: 2
+guid: 553b48e09f8060e9481038cf9d7fa9b2
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6589963184401910814
+    second: Bulletin_0
+  - first:
+      213: 4900708501866740718
+    second: Bulletin_1
+  - first:
+      213: -7569053473430806948
+    second: Bulletin_2
+  - first:
+      213: -160556394356925333
+    second: Bulletin_3
+  - first:
+      213: 5921009032502970680
+    second: Bulletin_4
+  - first:
+      213: 5308175715578444850
+    second: Bulletin_5
+  - first:
+      213: 8822439249048334965
+    second: Bulletin_6
+  - first:
+      213: -4303467046809053426
+    second: Bulletin_7
+  - first:
+      213: -5637509681389488369
+    second: Bulletin_8
+  - first:
+      213: -1979118180489050613
+    second: Bulletin_9
+  - first:
+      213: -7934712195570967987
+    second: Bulletin_10
+  - first:
+      213: 7027806753910712482
+    second: Bulletin_11
+  - first:
+      213: -2903140056072539613
+    second: Bulletin_12
+  - first:
+      213: -296587285635582341
+    second: Bulletin_13
+  - first:
+      213: -8230863171884351838
+    second: Bulletin_14
+  - first:
+      213: -3665486231445086142
+    second: Bulletin_15
+  - first:
+      213: 4470342678104601446
+    second: Bulletin_16
+  - first:
+      213: -3956192089210524444
+    second: Bulletin_17
+  - first:
+      213: 2504395750097560429
+    second: Bulletin_18
+  - first:
+      213: -5988498166781189107
+    second: Bulletin_19
+  - first:
+      213: 4624876112794248195
+    second: Bulletin_20
+  - first:
+      213: 2581099977183574188
+    second: Bulletin_21
+  - first:
+      213: -8868135200735658678
+    second: Bulletin_22
+  - first:
+      213: -6440327516480607730
+    second: Bulletin_23
+  - first:
+      213: -162580814776250714
+    second: Bulletin_24
+  - first:
+      213: -6995491641459282647
+    second: Bulletin_25
+  - first:
+      213: -3499884286195791441
+    second: Bulletin_26
+  - first:
+      213: 4865175560007018259
+    second: Bulletin_27
+  - first:
+      213: -840204991770321837
+    second: Bulletin_28
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 200
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Board
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 597
+        width: 591
+        height: 637
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: be0151323c78d62ca934a4e8245a33c2
+      internalID: 1684266789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Paper
+      rect:
+        serializedVersion: 2
+        x: 660
+        y: 622
+        width: 558
+        height: 600
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 76a7a27aed2a7d90da66d55d1b0d5f46
+      internalID: 936946216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nest
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 317
+        width: 281
+        height: 235
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a0768f09996ed842ba689da195da360d
+      internalID: 772190118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Paw
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 322
+        width: 231
+        height: 236
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 86040f381a7c208c49eea3e1f618ef3d
+      internalID: -575503886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cow
+      rect:
+        serializedVersion: 2
+        x: 635
+        y: 321
+        width: 271
+        height: 243
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8786c02d7528dec00938a65cb2798b2e
+      internalID: 788747835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cocoa
+      rect:
+        serializedVersion: 2
+        x: 944
+        y: 329
+        width: 272
+        height: 210
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cac664359a3a9d33184da32a26e0d148
+      internalID: -197956317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sugar
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 56
+        width: 278
+        height: 220
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1413e54e882046a19914c8e647c3e820
+      internalID: -1213758474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Logs
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 56
+        width: 285
+        height: 211
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d51df471e71e50d2e8feb81275a15925
+      internalID: 1249674095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Roof
+      rect:
+        serializedVersion: 2
+        x: 635
+        y: 55
+        width: 271
+        height: 221
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 16ce93b3964f5393e9b9cb74c56710db
+      internalID: 184078124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Arrow
+      rect:
+        serializedVersion: 2
+        x: 980
+        y: 73
+        width: 216
+        height: 174
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 97fdfa9499cffafd99aea6c7e10cf6ac
+      internalID: 1898678060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: fc15be8abcadb01ba8497fea093a6f6f
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Arrow: 1898678060
+      Board: 1684266789
+      Cocoa: -197956317
+      Cow: 788747835
+      Logs: 1249674095
+      Nest: 772190118
+      Paper: 936946216
+      Paw: -575503886
+      Roof: 184078124
+      Sugar: -1213758474
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
