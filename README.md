@@ -25,17 +25,18 @@ You'll need Git, Unity Hub, and **Unity 6000.6.0f1**, the [version used by this 
 
 ## Your first birthday cake
 
-The furnace at home needs **one wood** for fuel and **one each of wheat, milk, egg, and chocolate or a cocoa pod** for the cake.
+The furnace at home needs **one wood** for fuel and **one each of wheat, milk, egg, sugar, and either chocolate or a cocoa pod** for the cake.
 
 | What you need | Where to find it |
 | --- | --- |
 | Wood | Face a tree and press **F** to chop. Pick up the wood it drops. |
 | Wheat | Head east to Honeywick and spend some time exploring. When the storm arrives, repair roofs to earn seeds. Press **E** at tilled soil to plant, then again when the wheat is ripe. |
-| Egg | Talk to the hen during Dawn or Day to earn eggs in **Sunrise Nest**, or buy one for **2 coins** at Honeywick's farm stall. |
+| Egg | Talk to the hen during Dawn or Day to earn eggs in **Sunrise Nest**. |
+| Sugar | Buy **1 sugar for 5 coins** at Honeywick’s farm stall. Sugar is the only ingredient sold for coins. |
 | Milk | Cross the bridge west of the house at night. Follow the west fork to the crescent sign, offer the cow **1–3 wheat**, and finish a song in **Milk Moon**. |
 | Chocolate | Take the north fork after the same bridge. Accept the forager's request, enter the cave at the lantern, and return with **10 cocoa pods** for **2 pieces of chocolate**. |
 
-**Save some wheat for the cake.** If you're buying an egg with no starting coins and feeding the cow one wheat, you'll need three wheat in total. Sell one, offer one, and keep one.
+**Earn coins at Honeywick’s bakery.** Press **E** at the baker’s counter to sell wheat for 2 coins, an egg or milk for 3, or Moon Milk, a spare cocoa pod or chocolate for 5. Sell one extra wheat and one extra egg to afford sugar. The baker leaves you the forager’s quest pods and your last cocoa pod or chocolate for the cake.
 
 Back home, press **E** at the furnace. If you're missing ingredients, the fire stays lit and the prompt lists what you still need. Once baking starts, wait **30 seconds** and press **E** again to collect the cake.
 
