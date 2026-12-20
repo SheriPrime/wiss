@@ -1,1 +1,0 @@
-Custom 16 x 16 wood sprite with a hop and landing bounce
