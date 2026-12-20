@@ -48,21 +48,26 @@ public sealed class VillageBulletin : MonoBehaviour, IInteractable
         reading = GameplayState.ModalOpen = true;
         Save.bulletinRead = true;
         arrow.gameObject.SetActive(false);
-        var help = HelpingPaw;
-        bool storm = Save.storm.introduced;
-        help.title.text = storm ? "Leaky Roof" : "A Helping Paw";
-        help.illustration.sprite = storm ? hammer : paw;
+        SetRoofNotice(Save.storm.introduced);
         panel.SetActive(true);
         Back();
+    }
+
+    void SetRoofNotice(bool storm)
+    {
+        var help = HelpingPaw;
+        help.title.text = storm ? "Leaky Roof" : "A Helping Paw";
+        help.illustration.sprite = storm ? hammer : paw;
+        help.message = storm
+            ? "Meet me in Honeywick square. Tap the marked nails to patch the leaky roofs before time runs out!"
+            : "There's always something to do around Honeywick! Take a stroll through the village and see if anyone needs a helping paw.";
     }
 
     void Read(Notice selected)
     {
         portrait.sprite = selected.illustration.sprite;
         heading.text = selected.title.text;
-        body.text = selected == HelpingPaw && Save.storm.introduced
-            ? "Meet me in Honeywick square to patch the storm damage. Plant your wheat seeds at home."
-            : selected.message;
+        body.text = selected.message;
         reward.text = selected.reward;
         shade.SetActive(true);
         opened = Time.unscaledTime;
@@ -108,7 +113,7 @@ public sealed class VillageBulletin : MonoBehaviour, IInteractable
     void LateUpdate()
     {
         bool visible = Save.birthdayOpeningSeen && !Save.bulletinRead &&
-            !GameplayState.WorldInputBlocked && player.Selected != this;
+            !GameplayState.WorldInputBlocked && !ReferenceEquals(player.Selected, this);
         arrow.gameObject.SetActive(visible);
         if (!visible) return;
         Vector2 here = player.transform.position;
