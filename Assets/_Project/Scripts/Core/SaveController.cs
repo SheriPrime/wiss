@@ -34,10 +34,10 @@ public class SaveController : MonoBehaviour
     private bool savedForQuit;
     public bool TrySaveForQuit() => savedForQuit = TrySaveGame();
     public void LoadGame() { if (GameSession.Reload()) { Apply(GameSession.Data); Restored?.Invoke(this); } }
-    public static void SaveBeforeTravel()
+    public static bool SaveBeforeTravel()
     {
         foreach (var controller in FindObjectsByType<SaveController>()) controller.Capture();
-        GameSession.Save();
+        return GameSession.Save();
     }
     void OnApplicationPause(bool paused) { if (paused && ready) SaveGame(); }
     void OnApplicationQuit() { if (ready && !savedForQuit) SaveGame(); }

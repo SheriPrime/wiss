@@ -131,7 +131,7 @@ public class UIManager : MonoBehaviour
     {
         Time.timeScale = 1;
         GameSession.StartFromMenu();
-        SceneManager.LoadScene(BirthdayMorning.ShouldPlay ? "home" : "EnterLobby");
+        SceneManager.LoadScene((BirthdayMorning.ShouldPlay || BirthdayFinale.BirthdayFinale.Pending) ? "home" : "EnterLobby");
     }
 
     public void quitGame()

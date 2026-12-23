@@ -1,0 +1,980 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 946dc5278913655f4b2182b22b1c01b5, type: 3}
+  m_Name: Party
+  m_EditorClassIdentifier: Assembly-CSharp::BirthdayFinale.FinaleScript
+  shots:
+  - beat: 0
+    seconds: 3.3
+    lines:
+    - speaker: 0
+      text: There. Just as I imagined it.
+      bubble: 0
+    sounds:
+    - at: 0.65
+      clip: {fileID: 8300000, guid: e94424284450caee0910eb216c7ef707, type: 3}
+      caption: '*ding*'
+    music: {fileID: 8300000, guid: 5b0a009158591dd0488d5b257451db73, type: 3}
+    silence: 0
+    gift: 
+    icon: {fileID: 0}
+    catPose: {fileID: 21300000, guid: dd3486b7a663de5aaa742b024a80869c, type: 3}
+    poseStart: 0
+    giftProp: {fileID: 0}
+    handoffStart: 0.22
+    bunting: 0
+    fireflies: 0
+    confetti: 0
+  - beat: 1
+    seconds: 2.75
+    lines: []
+    sounds:
+    - at: 0.18
+      clip: {fileID: 8300000, guid: 1abdba49bbdeae33dae3e20999ac2b6e, type: 3}
+      caption: 
+    - at: 0.55
+      clip: {fileID: 8300000, guid: 1abdba49bbdeae33dae3e20999ac2b6e, type: 3}
+      caption: 
+    - at: 0.92
+      clip: {fileID: 8300000, guid: 1abdba49bbdeae33dae3e20999ac2b6e, type: 3}
+      caption: 
+    - at: 1.29
+      clip: {fileID: 8300000, guid: 1abdba49bbdeae33dae3e20999ac2b6e, type: 3}
+      caption: 
+    - at: 1.6600001
+      clip: {fileID: 8300000, guid: 1abdba49bbdeae33dae3e20999ac2b6e, type: 3}
+      caption: 
+    - at: 2.03
+      clip: {fileID: 8300000, guid: 1abdba49bbdeae33dae3e20999ac2b6e, type: 3}
+      caption: 
+    - at: 2.4
+      clip: {fileID: 8300000, guid: 1abdba49bbdeae33dae3e20999ac2b6e, type: 3}
+      caption: 
+    music: {fileID: 0}
+    silence: 0
+    gift: 
+    icon: {fileID: 0}
+    catPose: {fileID: 0}
+    poseStart: 0
+    giftProp: {fileID: 0}
+    handoffStart: 0.22
+    bunting: 0
+    fireflies: 0
+    confetti: 0
+  - beat: 2
+    seconds: 3.1
+    lines:
+    - speaker: 0
+      text: One cake. Four chairs.
+      bubble: 0
+    sounds:
+    - at: 1.63
+      clip: {fileID: 8300000, guid: 3eb3980e394818e629eb5dc89593b130, type: 3}
+      caption: '*clink*'
+    music: {fileID: 0}
+    silence: 0
+    gift: 
+    icon: {fileID: 0}
+    catPose: {fileID: 0}
+    poseStart: 0
+    giftProp: {fileID: 0}
+    handoffStart: 0.22
+    bunting: 0
+    fireflies: 0
+    confetti: 0
+  - beat: 3
+    seconds: 3.4
+    lines:
+    - speaker: 0
+      text: I wish someone would start the tune.
+      bubble: 0
+    sounds:
+    - at: 0.48
+      clip: {fileID: 8300000, guid: 1fcb11e849035ede98c6a63acaf4caed, type: 3}
+      caption: 
+    music: {fileID: 0}
+    silence: 1
+    gift: 
+    icon: {fileID: 0}
+    catPose: {fileID: 0}
+    poseStart: 0
+    giftProp: {fileID: 0}
+    handoffStart: 0.22
+    bunting: 0
+    fireflies: 0
+    confetti: 0
+  - beat: 4
+    seconds: 2.4
+    lines:
+    - speaker: 0
+      text: ...Was that the door?
+      bubble: 0
+    sounds:
+    - at: 0.1
+      clip: {fileID: 8300000, guid: 7ba123a2eafa2059394c99d5ef9ca214, type: 3}
+      caption: '*knock knock knock*'
+    music: {fileID: 0}
+    silence: 0
+    gift: 
+    icon: {fileID: 0}
+    catPose: {fileID: 0}
+    poseStart: 0
+    giftProp: {fileID: 0}
+    handoffStart: 0.22
+    bunting: 0
+    fireflies: 0
+    confetti: 0
+  - beat: 5
+    seconds: 2.1
+    lines:
+    - speaker: 0
+      text: Hello...?
+      bubble: 0
+    sounds:
+    - at: 0.22
+      clip: {fileID: 8300000, guid: 1abdba49bbdeae33dae3e20999ac2b6e, type: 3}
+      caption: 
+    - at: 0.61
+      clip: {fileID: 8300000, guid: 1abdba49bbdeae33dae3e20999ac2b6e, type: 3}
+      caption: 
+    - at: 1
+      clip: {fileID: 8300000, guid: 1abdba49bbdeae33dae3e20999ac2b6e, type: 3}
+      caption: 
+    music: {fileID: 0}
+    silence: 0
+    gift: 
+    icon: {fileID: 0}
+    catPose: {fileID: 0}
+    poseStart: 0
+    giftProp: {fileID: 0}
+    handoffStart: 0.22
+    bunting: 0
+    fireflies: 0
+    confetti: 0
+  - beat: 6
+    seconds: 2.2
+    lines: []
+    sounds:
+    - at: 0.45
+      clip: {fileID: 8300000, guid: e50d12bbbbd44dc6c8bb5ba86abe0bfe, type: 3}
+      caption: '*creak*'
+    - at: 1.58
+      clip: {fileID: 8300000, guid: e94424284450caee0910eb216c7ef707, type: 3}
+      caption: 
+    music: {fileID: 0}
+    silence: 0
+    gift: 
+    icon: {fileID: 0}
+    catPose: {fileID: 0}
+    poseStart: 0
+    giftProp: {fileID: 0}
+    handoffStart: 0.22
+    bunting: 0
+    fireflies: 0
+    confetti: 0
+  - beat: 7
+    seconds: 5.1
+    lines:
+    - speaker: 6
+      text: Happy birthday!
+      bubble: 0
+    - speaker: 4
+      text: Moo!
+      bubble: 0
+    - speaker: 0
+      text: You came!
+      bubble: 0
+    sounds:
+    - at: 0.1
+      clip: {fileID: 8300000, guid: d0e14ab214bd85aa6b745d656c77d198, type: 3}
+      caption: '*cheers*'
+    music: {fileID: 8300000, guid: 88b294e9d6ca3fa508cdadcef1257106, type: 3}
+    silence: 0
+    gift: 
+    icon: {fileID: 0}
+    catPose: {fileID: 0}
+    poseStart: 0
+    giftProp: {fileID: 0}
+    handoffStart: 0.22
+    bunting: 0
+    fireflies: 0
+    confetti: 0
+  - beat: 8
+    seconds: 3.1
+    lines:
+    - speaker: 1
+      text: Of course we came. Scoot over!
+      bubble: 0
+    sounds:
+    - at: 1.85
+      clip: {fileID: 8300000, guid: 0db11d58264cdc688adb58219ac30c86, type: 3}
+      caption: '*scritch*'
+    music: {fileID: 0}
+    silence: 0
+    gift: 
+    icon: {fileID: 0}
+    catPose: {fileID: 0}
+    poseStart: 0
+    giftProp: {fileID: 0}
+    handoffStart: 0.22
+    bunting: 0
+    fireflies: 0
+    confetti: 0
+  - beat: 9
+    seconds: 2.7
+    lines:
+    - speaker: 3
+      text: Mind the doorframe, dear.
+      bubble: 0
+    sounds:
+    - at: 0.38
+      clip: {fileID: 8300000, guid: 1abdba49bbdeae33dae3e20999ac2b6e, type: 3}
+      caption: 
+    - at: 0.76
+      clip: {fileID: 8300000, guid: 1abdba49bbdeae33dae3e20999ac2b6e, type: 3}
+      caption: 
+    - at: 1.14
+      clip: {fileID: 8300000, guid: 1abdba49bbdeae33dae3e20999ac2b6e, type: 3}
+      caption: 
+    - at: 1.52
+      clip: {fileID: 8300000, guid: 1abdba49bbdeae33dae3e20999ac2b6e, type: 3}
+      caption: 
+    - at: 1.9
+      clip: {fileID: 8300000, guid: 1abdba49bbdeae33dae3e20999ac2b6e, type: 3}
+      caption: 
+    music: {fileID: 0}
+    silence: 0
+    gift: 
+    icon: {fileID: 0}
+    catPose: {fileID: 0}
+    poseStart: 0
+    giftProp: {fileID: 0}
+    handoffStart: 0.22
+    bunting: 0
+    fireflies: 0
+    confetti: 0
+  - beat: 10
+    seconds: 2.1
+    lines: []
+    sounds:
+    - at: 0.42
+      clip: {fileID: 8300000, guid: 0db11d58264cdc688adb58219ac30c86, type: 3}
+      caption: '*chairs scoot*'
+    music: {fileID: 0}
+    silence: 0
+    gift: 
+    icon: {fileID: 0}
+    catPose: {fileID: 0}
+    poseStart: 0
+    giftProp: {fileID: 0}
+    handoffStart: 0.22
+    bunting: 0
+    fireflies: 0
+    confetti: 0
+  - beat: 11
+    seconds: 4.9
+    lines:
+    - speaker: 4
+      text: Mmmmoo.
+      bubble: 0
+    - speaker: 3
+      text: She likes the view from up there.
+      bubble: 0
+    sounds:
+    - at: 0.28
+      clip: {fileID: 8300000, guid: 0db11d58264cdc688adb58219ac30c86, type: 3}
+      caption: 
+    music: {fileID: 0}
+    silence: 0
+    gift: 
+    icon: {fileID: 0}
+    catPose: {fileID: 0}
+    poseStart: 0
+    giftProp: {fileID: 0}
+    handoffStart: 0.22
+    bunting: 0
+    fireflies: 0
+    confetti: 0
+  - beat: 12
+    seconds: 2.8
+    lines:
+    - speaker: 0
+      text: Not a single empty chair.
+      bubble: 0
+    sounds: []
+    music: {fileID: 0}
+    silence: 0
+    gift: 
+    icon: {fileID: 0}
+    catPose: {fileID: 0}
+    poseStart: 0
+    giftProp: {fileID: 0}
+    handoffStart: 0.22
+    bunting: 0
+    fireflies: 0
+    confetti: 0
+  - beat: 13
+    seconds: 2.2
+    lines:
+    - speaker: 1
+      text: "Presents first! Hen\u2019s rules."
+      bubble: 0
+    sounds: []
+    music: {fileID: 0}
+    silence: 0
+    gift: 
+    icon: {fileID: 0}
+    catPose: {fileID: 0}
+    poseStart: 0
+    giftProp: {fileID: 0}
+    handoffStart: 0.22
+    bunting: 0
+    fireflies: 0
+    confetti: 0
+  - beat: 14
+    seconds: 8.2
+    lines:
+    - speaker: 1
+      text: Remember those eggs you kept warm?
+      bubble: 0
+    - speaker: 1
+      text: "This one\u2019s been asking for you."
+      bubble: 0
+    - speaker: 0
+      text: Hello, Sunny.
+      bubble: 0
+    sounds:
+    - at: 1.4760001
+      clip: {fileID: 8300000, guid: 6a8b19498d0199bc6a585f83d64dc9c9, type: 3}
+      caption: '*rustle*'
+    - at: 3.6899998
+      clip: {fileID: 8300000, guid: 2e7d64bad4aa4b2099a75b80db4efc90, type: 3}
+      caption: 
+    - at: 4.15
+      clip: {fileID: 8300000, guid: ef025d7bda2628071a8808a44ccadd09, type: 3}
+      caption: '*peep peep*'
+    music: {fileID: 0}
+    silence: 0
+    gift: A tiny chick named Sunny
+    icon: {fileID: 21300000, guid: 698a5bc4d0f0d70febbf888afe1bb86d, type: 3}
+    catPose: {fileID: 0}
+    poseStart: 0
+    giftProp: {fileID: 21300000, guid: a3cf35824524f00e2bda7ec97b3bf79f, type: 3}
+    handoffStart: 0.22
+    bunting: 0
+    fireflies: 0
+    confetti: 0
+  - beat: 15
+    seconds: 9.8
+    lines:
+    - speaker: 2
+      text: I brought you a little light.
+      bubble: 0
+    - speaker: 0
+      text: You went back into the cave?
+      bubble: 0
+    - speaker: 2
+      text: Just a little way. It was easier this time.
+      bubble: 0
+    sounds:
+    - at: 1.764
+      clip: {fileID: 8300000, guid: 6a8b19498d0199bc6a585f83d64dc9c9, type: 3}
+      caption: '*rustle*'
+    - at: 4.41
+      clip: {fileID: 8300000, guid: 2e7d64bad4aa4b2099a75b80db4efc90, type: 3}
+      caption: 
+    music: {fileID: 0}
+    silence: 0
+    gift: A glow-cap lantern
+    icon: {fileID: 21300000, guid: 5d9568d45a04eb1389de4c02a9b2d388, type: 3}
+    catPose: {fileID: 0}
+    poseStart: 0
+    giftProp: {fileID: 21300000, guid: 5d9568d45a04eb1389de4c02a9b2d388, type: 3}
+    handoffStart: 0.22
+    bunting: 0
+    fireflies: 0
+    confetti: 0
+  - beat: 16
+    seconds: 8.6
+    lines:
+    - speaker: 3
+      text: Every roof held, thanks to you.
+      bubble: 0
+    - speaker: 3
+      text: I saved a plank for this.
+      bubble: 0
+    - speaker: 3
+      text: And some seeds for spring.
+      bubble: 0
+    sounds:
+    - at: 1.5480001
+      clip: {fileID: 8300000, guid: 6a8b19498d0199bc6a585f83d64dc9c9, type: 3}
+      caption: '*rustle*'
+    - at: 3.8700001
+      clip: {fileID: 8300000, guid: 2e7d64bad4aa4b2099a75b80db4efc90, type: 3}
+      caption: 
+    music: {fileID: 0}
+    silence: 0
+    gift: A carved sign and spring seeds
+    icon: {fileID: 21300000, guid: 76ff1cd0e63cae8c2918538420866cc4, type: 3}
+    catPose: {fileID: 0}
+    poseStart: 0
+    giftProp: {fileID: 21300000, guid: 76ff1cd0e63cae8c2918538420866cc4, type: 3}
+    handoffStart: 0.22
+    bunting: 0
+    fireflies: 0
+    confetti: 0
+  - beat: 17
+    seconds: 10.8
+    lines:
+    - speaker: 4
+      text: Moooo.
+      bubble: 0
+    - speaker: 3
+      text: "She\u2019s been saving moonlight all season."
+      bubble: 0
+    - speaker: 2
+      text: "She says, \u201CSweet dreams, kind friend.\u201D"
+      bubble: 0
+    sounds:
+    - at: 1.9440001
+      clip: {fileID: 8300000, guid: 6a8b19498d0199bc6a585f83d64dc9c9, type: 3}
+      caption: '*rustle*'
+    - at: 4.86
+      clip: {fileID: 8300000, guid: 2e7d64bad4aa4b2099a75b80db4efc90, type: 3}
+      caption: 
+    - at: 6.4
+      clip: {fileID: 8300000, guid: e94424284450caee0910eb216c7ef707, type: 3}
+      caption: '*tiny bells*'
+    music: {fileID: 0}
+    silence: 0
+    gift: A bottle of Moon Milk
+    icon: {fileID: 21300000, guid: e823a7e47f4cdf4d7af60d5712886317, type: 3}
+    catPose: {fileID: 21300000, guid: f6314a9cefab5da5ba43e37a2ef5a73f, type: 3}
+    poseStart: 0.66
+    giftProp: {fileID: 21300000, guid: e823a7e47f4cdf4d7af60d5712886317, type: 3}
+    handoffStart: 0.22
+    bunting: 0
+    fireflies: 1
+    confetti: 0
+  - beat: 18
+    seconds: 4
+    lines:
+    - speaker: 0
+      text: "I don\u2019t know what to say."
+      bubble: 0
+    - speaker: 1
+      text: "Say \u2018cake\u2019!"
+      bubble: 0
+    sounds: []
+    music: {fileID: 0}
+    silence: 0
+    gift: 
+    icon: {fileID: 0}
+    catPose: {fileID: 0}
+    poseStart: 0
+    giftProp: {fileID: 0}
+    handoffStart: 0.22
+    bunting: 0
+    fireflies: 1
+    confetti: 0
+  - beat: 19
+    seconds: 3.1
+    lines:
+    - speaker: 3
+      text: One candle for each friend.
+      bubble: 0
+    sounds:
+    - at: 0.34
+      clip: {fileID: 8300000, guid: af5a2c564f394cd89931792b6145bdbd, type: 3}
+      caption: '*scratch*'
+    - at: 0.72
+      clip: {fileID: 8300000, guid: a162ecc850c466512bb122fa4dc67561, type: 3}
+      caption: '*whoosh*'
+    music: {fileID: 0}
+    silence: 0
+    gift: 
+    icon: {fileID: 0}
+    catPose: {fileID: 0}
+    poseStart: 0
+    giftProp: {fileID: 0}
+    handoffStart: 0.22
+    bunting: 0
+    fireflies: 1
+    confetti: 0
+  - beat: 20
+    seconds: 1.8
+    lines: []
+    sounds: []
+    music: {fileID: 0}
+    silence: 0
+    gift: 
+    icon: {fileID: 0}
+    catPose: {fileID: 0}
+    poseStart: 0
+    giftProp: {fileID: 0}
+    handoffStart: 0.22
+    bunting: 0
+    fireflies: 1
+    confetti: 0
+  - beat: 21
+    seconds: 4.2
+    lines:
+    - speaker: 0
+      text: I wish for more days like this one.
+      bubble: 0
+    sounds:
+    - at: 0.82
+      clip: {fileID: 8300000, guid: 1fcb11e849035ede98c6a63acaf4caed, type: 3}
+      caption: 
+    music: {fileID: 0}
+    silence: 0
+    gift: 
+    icon: {fileID: 0}
+    catPose: {fileID: 21300000, guid: 9c32e40e6bb83c7ca9719e9f983ee80c, type: 3}
+    poseStart: 0
+    giftProp: {fileID: 0}
+    handoffStart: 0.22
+    bunting: 0
+    fireflies: 1
+    confetti: 0
+  - beat: 22
+    seconds: 3.3
+    lines: []
+    sounds:
+    - at: 0.96
+      clip: {fileID: 8300000, guid: 54622944026d47eb2b23125421247dd6, type: 3}
+      caption: '*puff*'
+    - at: 1.25
+      clip: {fileID: 8300000, guid: 54622944026d47eb2b23125421247dd6, type: 3}
+      caption: '*huff*'
+    - at: 2.22
+      clip: {fileID: 8300000, guid: d0e14ab214bd85aa6b745d656c77d198, type: 3}
+      caption: '*cheers*'
+    music: {fileID: 0}
+    silence: 0
+    gift: 
+    icon: {fileID: 0}
+    catPose: {fileID: 21300000, guid: 35857c4d17066a32283c606515cab881, type: 3}
+    poseStart: 0
+    giftProp: {fileID: 0}
+    handoffStart: 0.22
+    bunting: 0
+    fireflies: 1
+    confetti: 0
+  - beat: 23
+    seconds: 4.8
+    lines: []
+    sounds:
+    - at: 0.36
+      clip: {fileID: 8300000, guid: e2576aa545251d49992ff93b792da1bd, type: 3}
+      caption: '*slice*'
+    - at: 1.48
+      clip: {fileID: 8300000, guid: 3eb3980e394818e629eb5dc89593b130, type: 3}
+      caption: '*clink*'
+    - at: 2.41
+      clip: {fileID: 8300000, guid: 3eb3980e394818e629eb5dc89593b130, type: 3}
+      caption: 
+    - at: 3.3400002
+      clip: {fileID: 8300000, guid: 3eb3980e394818e629eb5dc89593b130, type: 3}
+      caption: 
+    - at: 4.27
+      clip: {fileID: 8300000, guid: 3eb3980e394818e629eb5dc89593b130, type: 3}
+      caption: 
+    music: {fileID: 0}
+    silence: 0
+    gift: 
+    icon: {fileID: 0}
+    catPose: {fileID: 21300000, guid: cafe2c63bf9f499728fa2a090a876fa5, type: 3}
+    poseStart: 0
+    giftProp: {fileID: 0}
+    handoffStart: 0.22
+    bunting: 0
+    fireflies: 1
+    confetti: 0
+  - beat: 24
+    seconds: 3.7
+    lines:
+    - speaker: 0
+      text: A friend to share the first slice... turns out, four.
+      bubble: 0
+    sounds: []
+    music: {fileID: 0}
+    silence: 0
+    gift: 
+    icon: {fileID: 0}
+    catPose: {fileID: 0}
+    poseStart: 0
+    giftProp: {fileID: 0}
+    handoffStart: 0.22
+    bunting: 0
+    fireflies: 1
+    confetti: 0
+  - beat: 25
+    seconds: 4
+    lines:
+    - speaker: 1
+      text: "Ahem! I\u2019ll start us off."
+      bubble: 1
+    sounds: []
+    music: {fileID: 8300000, guid: 5f82527b3ebea93cc8715877f325cf78, type: 3}
+    silence: 0
+    gift: 
+    icon: {fileID: 0}
+    catPose: {fileID: 0}
+    poseStart: 0
+    giftProp: {fileID: 0}
+    handoffStart: 0.22
+    bunting: 1
+    fireflies: 1
+    confetti: 0
+  - beat: 26
+    seconds: 6
+    lines:
+    - speaker: 1
+      text: Is that first slice mine?
+      bubble: 1
+    - speaker: 0
+      text: I saved it for you.
+      bubble: 1
+    sounds: []
+    music: {fileID: 0}
+    silence: 0
+    gift: 
+    icon: {fileID: 0}
+    catPose: {fileID: 0}
+    poseStart: 0
+    giftProp: {fileID: 0}
+    handoffStart: 0.22
+    bunting: 1
+    fireflies: 1
+    confetti: 0
+  - beat: 27
+    seconds: 6
+    lines:
+    - speaker: 2
+      text: Can we do this again?
+      bubble: 1
+    - speaker: 0
+      text: You mean next year?
+      bubble: 1
+    sounds: []
+    music: {fileID: 0}
+    silence: 0
+    gift: 
+    icon: {fileID: 0}
+    catPose: {fileID: 0}
+    poseStart: 0
+    giftProp: {fileID: 0}
+    handoffStart: 0.22
+    bunting: 1
+    fireflies: 1
+    confetti: 0
+  - beat: 28
+    seconds: 6
+    lines:
+    - speaker: 3
+      text: I was thinking tomorrow.
+      bubble: 1
+    - speaker: 1
+      text: "I\u2019ll bring the eggs!"
+      bubble: 1
+    sounds: []
+    music: {fileID: 0}
+    silence: 0
+    gift: 
+    icon: {fileID: 0}
+    catPose: {fileID: 0}
+    poseStart: 0
+    giftProp: {fileID: 0}
+    handoffStart: 0.22
+    bunting: 1
+    fireflies: 1
+    confetti: 0
+  - beat: 29
+    seconds: 6
+    lines:
+    - speaker: 4
+      text: Moooo!
+      bubble: 1
+    - speaker: 2
+      text: "She\u2019ll bring the milk."
+      bubble: 1
+    - speaker: 0
+      text: "Then it\u2019s a date!"
+      bubble: 1
+    sounds: []
+    music: {fileID: 0}
+    silence: 0
+    gift: 
+    icon: {fileID: 0}
+    catPose: {fileID: 0}
+    poseStart: 0
+    giftProp: {fileID: 0}
+    handoffStart: 0.22
+    bunting: 1
+    fireflies: 1
+    confetti: 0
+  - beat: 30
+    seconds: 2.9
+    lines:
+    - speaker: 6
+      text: Hooray!
+      bubble: 1
+    sounds:
+    - at: 0.16
+      clip: {fileID: 8300000, guid: cb6995dd31c7cf911855209e226bf655, type: 3}
+      caption: '*pop*'
+    - at: 0.48
+      clip: {fileID: 8300000, guid: d0e14ab214bd85aa6b745d656c77d198, type: 3}
+      caption: '*cheers*'
+    music: {fileID: 8300000, guid: 88b294e9d6ca3fa508cdadcef1257106, type: 3}
+    silence: 0
+    gift: 
+    icon: {fileID: 0}
+    catPose: {fileID: 21300000, guid: 3da6066f68935d6ed8eeda68de33103c, type: 3}
+    poseStart: 0
+    giftProp: {fileID: 0}
+    handoffStart: 0.22
+    bunting: 1
+    fireflies: 1
+    confetti: 1
+  - beat: 31
+    seconds: 5.7
+    lines: []
+    sounds:
+    - at: 1.84
+      clip: {fileID: 8300000, guid: 3eb3980e394818e629eb5dc89593b130, type: 3}
+      caption: '*clink*'
+    - at: 3.52
+      clip: {fileID: 8300000, guid: ef025d7bda2628071a8808a44ccadd09, type: 3}
+      caption: '*peep*'
+    music: {fileID: 0}
+    silence: 0
+    gift: 
+    icon: {fileID: 0}
+    catPose: {fileID: 0}
+    poseStart: 0
+    giftProp: {fileID: 0}
+    handoffStart: 0.22
+    bunting: 1
+    fireflies: 1
+    confetti: 1
+  - beat: 32
+    seconds: 5.2
+    lines:
+    - speaker: 0
+      text: Four chairs... every one of them full.
+      bubble: 0
+    - speaker: 0
+      text: Best birthday ever.
+      bubble: 0
+    sounds: []
+    music: {fileID: 0}
+    silence: 0
+    gift: 
+    icon: {fileID: 0}
+    catPose: {fileID: 0}
+    poseStart: 0
+    giftProp: {fileID: 0}
+    handoffStart: 0.22
+    bunting: 1
+    fireflies: 1
+    confetti: 1
+  - beat: 33
+    seconds: 5
+    lines: []
+    sounds:
+    - at: 0.72
+      clip: {fileID: 8300000, guid: 1fcb11e849035ede98c6a63acaf4caed, type: 3}
+      caption: 
+    music: {fileID: 0}
+    silence: 0
+    gift: 
+    icon: {fileID: 0}
+    catPose: {fileID: 0}
+    poseStart: 0
+    giftProp: {fileID: 0}
+    handoffStart: 0.22
+    bunting: 1
+    fireflies: 1
+    confetti: 1
+  - beat: 34
+    seconds: 4.6
+    lines: []
+    sounds: []
+    music: {fileID: 8300000, guid: fd3cc72b634612ca1904660e0e8b5ede, type: 3}
+    silence: 0
+    gift: 
+    icon: {fileID: 0}
+    catPose: {fileID: 0}
+    poseStart: 0
+    giftProp: {fileID: 0}
+    handoffStart: 0.22
+    bunting: 0
+    fireflies: 0
+    confetti: 0
+  - beat: 35
+    seconds: 7.5
+    lines: []
+    sounds:
+    - at: 4
+      clip: {fileID: 8300000, guid: ef025d7bda2628071a8808a44ccadd09, type: 3}
+      caption: '*peep*'
+    music: {fileID: 0}
+    silence: 1
+    gift: 
+    icon: {fileID: 0}
+    catPose: {fileID: 0}
+    poseStart: 0
+    giftProp: {fileID: 0}
+    handoffStart: 0.22
+    bunting: 0
+    fireflies: 0
+    confetti: 0
+  lettering: {fileID: 12800000, guid: 84a6a85d9bc67524b9f06d9d076a74c6, type: 3}
+  firefly: {fileID: -1008764646, guid: fc358e1bd4414efa9bb6fefa3aed58cf, type: 3}
+  props:
+  - {fileID: 21300000, guid: a3cf35824524f00e2bda7ec97b3bf79f, type: 3}
+  - {fileID: 21300000, guid: 2e994f69e7a7292fa826fa251ff8b6be, type: 3}
+  - {fileID: 21300000, guid: 7f02269df20f248bf9a64d193db67762, type: 3}
+  - {fileID: 21300000, guid: 2729adeee04c6b145bad00375fe04bee, type: 3}
+  - {fileID: 21300000, guid: e823a7e47f4cdf4d7af60d5712886317, type: 3}
+  - {fileID: 21300000, guid: bca274ee88197a4dca578f222968a47e, type: 3}
+  - {fileID: 21300000, guid: 2c9fc803a850f48dab85df93147303a8, type: 3}
+  - {fileID: 21300000, guid: c2d852dd750a6ed799d1f0ea62dbe85a, type: 3}
+  - {fileID: 21300000, guid: 65803345f9eff9c108bcaaaceb83d1a1, type: 3}
+  - {fileID: 21300000, guid: 312f0a6de55882530b8b449ae2dbf6a5, type: 3}
+  - {fileID: 21300000, guid: a1cee8b804a8dfaf79a26f67a6f67515, type: 3}
+  - {fileID: 21300000, guid: 667b54da4078cfbbeb6af9c787ab9569, type: 3}
+  - {fileID: 21300000, guid: 35857c4d17066a32283c606515cab881, type: 3}
+  - {fileID: 21300000, guid: 3da6066f68935d6ed8eeda68de33103c, type: 3}
+  - {fileID: 21300000, guid: 6634caed9072fb730a7aa32d8122fddb, type: 3}
+  - {fileID: 21300000, guid: cafe2c63bf9f499728fa2a090a876fa5, type: 3}
+  - {fileID: 21300000, guid: 6b1f4d10ae91d9fce96ab98c732901c8, type: 3}
+  - {fileID: 21300000, guid: dd3486b7a663de5aaa742b024a80869c, type: 3}
+  - {fileID: 21300000, guid: 24b9fea2cb58a9d078f72281e97dba01, type: 3}
+  - {fileID: 21300000, guid: 24b68c64241b6af96bb337491491a2ad, type: 3}
+  - {fileID: 21300000, guid: ffcc720f7fae5bc3c937e8e81476a270, type: 3}
+  - {fileID: 21300000, guid: d3bedbfd92d7b3573b05e98703ea4f2f, type: 3}
+  - {fileID: 21300000, guid: 0575022c808ac5c68b07bc6eff7c911b, type: 3}
+  - {fileID: 21300000, guid: f6314a9cefab5da5ba43e37a2ef5a73f, type: 3}
+  - {fileID: 21300000, guid: 9851caa186e595de480b09bbb5d643a9, type: 3}
+  - {fileID: 21300000, guid: 9c32e40e6bb83c7ca9719e9f983ee80c, type: 3}
+  - {fileID: 21300000, guid: 251d7261530bcb94aa54798cafca6439, type: 3}
+  - {fileID: 21300000, guid: 18253cbb4d06257118fc89564fe9f13c, type: 3}
+  - {fileID: 21300000, guid: c4b89e265031936e48e2c7541a0fbaa7, type: 3}
+  - {fileID: 21300000, guid: 357a6345be739ba76bc371edde1fc1bf, type: 3}
+  - {fileID: 21300000, guid: 2edd1fa1837b449aaaad7dec449c852d, type: 3}
+  - {fileID: 21300000, guid: 4ff4047676e8f94fbb413759fc5e6c6f, type: 3}
+  - {fileID: 21300000, guid: c0b2c939ea3687b96be67a690b90e875, type: 3}
+  - {fileID: 21300000, guid: 02002d645b283aac18113dab67df5dea, type: 3}
+  - {fileID: 21300000, guid: c8b30d87908a0bea78bfdcc85e992fd8, type: 3}
+  - {fileID: 21300000, guid: c8fd70475e1ccdf5a9e182cbb458c05a, type: 3}
+  - {fileID: 21300000, guid: 9d5ddbfe222f7d65caae7faa464001b6, type: 3}
+  - {fileID: 21300000, guid: 2c7020a624eada381969a16929392cd7, type: 3}
+  - {fileID: 21300000, guid: b5c9341739666d8f18381254562987a3, type: 3}
+  - {fileID: 21300000, guid: ff7b48703f6d5b9ea8f7d5ba0373a62c, type: 3}
+  - {fileID: 21300000, guid: dcb5370ee7b0637adb395d7e00be5947, type: 3}
+  - {fileID: 21300000, guid: c6b724e012ce839108add325ca6fb298, type: 3}
+  - {fileID: 21300000, guid: ef56fa49eaac82a41b4f976f4c2e1302, type: 3}
+  - {fileID: 21300000, guid: 9a3fe5fc65d2f23ceb19ecaf12b66455, type: 3}
+  - {fileID: 21300000, guid: b991dbd67ecc247d092f989536580ff3, type: 3}
+  - {fileID: 21300000, guid: 53074b75ea66d1c17a7dd6555dc887ba, type: 3}
+  - {fileID: 21300000, guid: 75479bf58114668ac9b6d839cd34cfcf, type: 3}
+  - {fileID: 21300000, guid: 8db83786f496782f88b28aa02eb64541, type: 3}
+  - {fileID: 21300000, guid: bff0d80e4bfc98926a7543269fb2885d, type: 3}
+  - {fileID: 21300000, guid: 46412fd5104816a3c896c2af3524f6e6, type: 3}
+  - {fileID: 21300000, guid: 46b4bf80f90f4dff68ff4ff88bc7530d, type: 3}
+  - {fileID: 21300000, guid: 1bda7420e65ff4a5eab3d62776956c90, type: 3}
+  - {fileID: 21300000, guid: bc753d63af032131dbdcdb80ce0ab833, type: 3}
+  - {fileID: 21300000, guid: eca23f3ad33f485988c897c0e8a20181, type: 3}
+  - {fileID: 21300000, guid: 816df822f64d0209fa71df054e30029c, type: 3}
+  - {fileID: 21300000, guid: ec3334595ae06530f852aabbd3e2c527, type: 3}
+  - {fileID: 21300000, guid: bfebd0ef9b4ad9d489671f7add98f443, type: 3}
+  - {fileID: 21300000, guid: 9c31627a8f3de3701b2255b27a74c136, type: 3}
+  - {fileID: 21300000, guid: 7c2340ab494f0eb7a809fed69cbdf86d, type: 3}
+  - {fileID: 21300000, guid: 5d9568d45a04eb1389de4c02a9b2d388, type: 3}
+  - {fileID: 21300000, guid: 9b38a07f59e42743eafcfd334f35fd25, type: 3}
+  - {fileID: 21300000, guid: d550b61f30bfbc75baee6aa98fe4e423, type: 3}
+  - {fileID: 21300000, guid: b65a092d3019a69a9984b0c81c9ab142, type: 3}
+  - {fileID: 21300000, guid: 658a334fb3403650c88e7a78066a7060, type: 3}
+  - {fileID: 21300000, guid: 4dbe7f3702e88ee84a657785a49abd1a, type: 3}
+  - {fileID: 21300000, guid: 60c88352c1ef50d7499fe70d269aa97f, type: 3}
+  - {fileID: 21300000, guid: eef5ebd67f54de7a891e9c5425184293, type: 3}
+  - {fileID: 21300000, guid: b2353261deab48440bf571369cb34e14, type: 3}
+  - {fileID: 21300000, guid: eefcf1f6aec504276af3d1ac3e4b211f, type: 3}
+  - {fileID: 21300000, guid: 09573e06a62d430158931f3343620275, type: 3}
+  - {fileID: 21300000, guid: 5b6941c2fd6b50a9b8d8680292e11c67, type: 3}
+  - {fileID: 21300000, guid: a7f88eef63d6ce9459b521d58863c532, type: 3}
+  - {fileID: 21300000, guid: 6cef5799305bad3be989ddc7bb907feb, type: 3}
+  - {fileID: 21300000, guid: 5d2825d404a006c23ac3555f37b6f059, type: 3}
+  - {fileID: 21300000, guid: 7b8eaf6a263c5fb65ac2c31610f1f0c7, type: 3}
+  - {fileID: 21300000, guid: d27129c45f62c8063a8b66c3fa81cd2d, type: 3}
+  - {fileID: 21300000, guid: 6a65b2e0812619f09a06b3601e910143, type: 3}
+  - {fileID: 21300000, guid: 76ff1cd0e63cae8c2918538420866cc4, type: 3}
+  - {fileID: 21300000, guid: a3c9efe4837d190d9a1e8443ad911bb4, type: 3}
+  - {fileID: 21300000, guid: f51f8683ec78a71e7a1c8820e5bfff31, type: 3}
+  - {fileID: 21300000, guid: ad34411f7d2626fabbf905cd2223cef1, type: 3}
+  - {fileID: 21300000, guid: 3a7ead06208cfd4e890ce393f89055d8, type: 3}
+  - {fileID: 21300000, guid: 698a5bc4d0f0d70febbf888afe1bb86d, type: 3}
+  - {fileID: 21300000, guid: 0b24b973926268f2caf7e30cd0aa1bb4, type: 3}
+  - {fileID: 21300000, guid: 90fe2d6a4922b78b8adef8b861fd8ad4, type: 3}
+  - {fileID: 21300000, guid: d0bd33c7d993d3d1fb57b29e3675072e, type: 3}
+  - {fileID: 21300000, guid: 970050a33e040802ba8737febbd0f4ac, type: 3}
+  - {fileID: 21300000, guid: 393197000d33c74fda22c46480ea7e62, type: 3}
+  - {fileID: 21300000, guid: a30cf415e9f6a0a828ae8eb3d14ddcc8, type: 3}
+  - {fileID: 21300000, guid: cc4cacee6788d3bf6b6814cd8d4edc7c, type: 3}
+  - {fileID: 21300000, guid: 944b99f74fdf0f86aa2b458bc9a67101, type: 3}
+  - {fileID: 21300000, guid: b2fae92a1d9fe6d44b5d4b054f61c5bf, type: 3}
+  - {fileID: 21300000, guid: 3491cecae7dd67691b1ab906060fb6b7, type: 3}
+  portraits:
+  - {fileID: 0}
+  - {fileID: 21300000, guid: bff0d80e4bfc98926a7543269fb2885d, type: 3}
+  - {fileID: 21300000, guid: 86f945c78ed3761239c398a032cd83cf, type: 3}
+  - {fileID: 21300000, guid: 88c1dd64d57f8d628ada750dbb5170e9, type: 3}
+  - {fileID: 21300000, guid: 34c8ddd1bdb8e7849b544206a85efde3, type: 3}
+  cow:
+  - {fileID: 2015123637, guid: 689c19fccf3ad0379a926413eb96470f, type: 3}
+  - {fileID: -745536674, guid: 689c19fccf3ad0379a926413eb96470f, type: 3}
+  - {fileID: 605843872, guid: 689c19fccf3ad0379a926413eb96470f, type: 3}
+  - {fileID: 447564661, guid: 689c19fccf3ad0379a926413eb96470f, type: 3}
+  - {fileID: -1731250946, guid: 689c19fccf3ad0379a926413eb96470f, type: 3}
+  - {fileID: 1785218435, guid: 689c19fccf3ad0379a926413eb96470f, type: 3}
+  - {fileID: -1653012732, guid: 689c19fccf3ad0379a926413eb96470f, type: 3}
+  - {fileID: -901512032, guid: 689c19fccf3ad0379a926413eb96470f, type: 3}
+  - {fileID: -205668774, guid: 689c19fccf3ad0379a926413eb96470f, type: 3}
+  - {fileID: 2026771142, guid: 689c19fccf3ad0379a926413eb96470f, type: 3}
+  - {fileID: -1786986846706109495, guid: 689c19fccf3ad0379a926413eb96470f, type: 3}
+  - {fileID: 6845919831911710564, guid: 689c19fccf3ad0379a926413eb96470f, type: 3}
+  - {fileID: 5566056459504188927, guid: 689c19fccf3ad0379a926413eb96470f, type: 3}
+  - {fileID: -3823438030802423397, guid: 689c19fccf3ad0379a926413eb96470f, type: 3}
+  - {fileID: 584311227055641014, guid: 689c19fccf3ad0379a926413eb96470f, type: 3}
+  - {fileID: 8948195212384093390, guid: 689c19fccf3ad0379a926413eb96470f, type: 3}
+  poses:
+  - {fileID: 11400000, guid: 0407a5ebe3d26648cbbe292d9bbd4ace, type: 2}
+  - {fileID: 11400000, guid: 7b6a2de0d53e48a8199bf292b1a9584b, type: 2}
+  - {fileID: 11400000, guid: ed8be1aeb6d2062ef9a1a07e3268d5a1, type: 2}
+  voices:
+  - {fileID: 8300000, guid: ec4877bf1db388b7fa3d0a8ec7292dff, type: 3}
+  - {fileID: 8300000, guid: afc44eaa920e328c194f129ed59ca233, type: 3}
+  - {fileID: 8300000, guid: 8bcf3d9b06f347e17b290ccc7b1122c0, type: 3}
+  - {fileID: 8300000, guid: b72ad868cca2760a0bb25a39ceecbb76, type: 3}
+  - {fileID: 8300000, guid: cb824c8b6cad8a2879c5b7c661261570, type: 3}
+  room: {fileID: 8300000, guid: 3e1e2a8b105ef70ae93e38ceecbe39b3, type: 3}
+  tick: {fileID: 8300000, guid: d337e0c2234cde8449443d9a5f5b549d, type: 3}
+  dialogue:
+  - {fileID: 0}
+  - {fileID: 11400000, guid: 96a944fda80a41169bf1b04a15af68a0, type: 2}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}

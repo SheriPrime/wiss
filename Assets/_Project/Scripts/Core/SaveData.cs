@@ -4,7 +4,7 @@ using UnityEngine;
 [System.Serializable]
 public class SaveData
 {
-    public int version = 5;
+    public int version = 6;
     public SunriseNest.SunriseSave sunrise = new SunriseNest.SunriseSave();
     public DayNight.WorldClockSave worldClock = new DayNight.WorldClockSave();
     public CocoaCave.CocoaSaveData cocoaCave = new CocoaCave.CocoaSaveData();
@@ -12,6 +12,7 @@ public class SaveData
     public StormRoofRun.StormSave storm = new StormRoofRun.StormSave();
     public int coins;
     public bool birthdayOpeningSeen;
+    public bool birthdayFinaleSeen;
     public bool bulletinRead;
     public bool furnaceLit;
     public long cakeReadyUtcTicks;

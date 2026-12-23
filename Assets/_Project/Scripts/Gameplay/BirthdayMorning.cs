@@ -68,7 +68,7 @@ public sealed class BirthdayMorning : MonoBehaviour
 
     void Start()
     {
-        if (!ShouldPlay) return;
+        if (!ShouldPlay || BirthdayFinale.BirthdayFinale.Preview) return;
         playing = GameplayState.ModalOpen = true;
         originalCamera = room.transform.position;
         originalSize = room.orthographicSize;

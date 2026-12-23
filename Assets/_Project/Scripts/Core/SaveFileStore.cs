@@ -19,7 +19,7 @@ public static class SaveFileStore
         try
         {
             var candidate = JsonUtility.FromJson<SaveData>(json);
-            if (candidate == null || candidate.version > 5 || candidate.version < 0 || candidate.inventoryItems == null || candidate.coins < 0) return false;
+            if (candidate == null || candidate.version > 6 || candidate.version < 0 || candidate.inventoryItems == null || candidate.coins < 0) return false;
             bool legacy = !json.Contains("\"version\"") || candidate.version < 2;
             if (candidate.scenes == null) candidate.scenes = new System.Collections.Generic.List<SceneSaveData>();
             if (legacy)
@@ -47,7 +47,8 @@ public static class SaveFileStore
             if (candidate.version < 5 || candidate.sunrise == null) candidate.sunrise = new SunriseNest.SunriseSave();
             candidate.sunrise.completed ??= new System.Collections.Generic.List<string>();
             if (candidate.sunrise.pending < 0) return false;
-            candidate.version = 5;
+            if (candidate.version < 6) candidate.birthdayFinaleSeen = false;
+            candidate.version = 6;
             data = candidate;
             return true;
         }

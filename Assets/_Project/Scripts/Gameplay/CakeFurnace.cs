@@ -56,7 +56,8 @@ public sealed class CakeFurnace : MonoBehaviour, IInteractable
         // Home has no inventory canvas. Use the same saved bag as the mini-games.
         var bag = new InventoryModel(MilkMoonRewards.Data.inventoryCapacity);
         bag.Restore(Data.inventoryItems, catalog.StackLimit);
-        if (Ready)
+        bool collected = Ready;
+        if (collected)
         {
             if (!bag.TryAdd(Cake, 1, catalog.StackLimit(Cake)))
             {
@@ -98,6 +99,8 @@ public sealed class CakeFurnace : MonoBehaviour, IInteractable
         }
         Data.inventoryItems = bag.Snapshot();
         SaveController.SaveBeforeTravel();
+        // Provisional finale hook. The collected cake is durable before staging.
+        if (collected) BirthdayFinale.BirthdayFinale.TryBegin();
     }
 
     void Show(string text)

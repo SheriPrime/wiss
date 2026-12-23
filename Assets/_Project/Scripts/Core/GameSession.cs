@@ -55,7 +55,7 @@ public static class GameSession
 
     public static bool CanContinue
     {
-        get { EnsureLoaded(); return canWrite && File.Exists(SavePath); }
+        get { EnsureLoaded(); return canWrite && !data.birthdayFinaleSeen && File.Exists(SavePath); }
     }
 
     public static bool StartNewGame()
@@ -94,7 +94,7 @@ public static class GameSession
         Data.coins -= amount; CoinsChanged?.Invoke(Coins); return true;
     }
     public static void SetCoins(int amount) { Data.coins = Mathf.Max(0, amount); CoinsChanged?.Invoke(Coins); }
-    public static bool Save() { EnsureLoaded(); return canWrite && SaveFileStore.Write(SavePath, data); }
+    public static bool Save() { EnsureLoaded(); return !BirthdayFinale.BirthdayFinale.Preview && canWrite && SaveFileStore.Write(SavePath, data); }
     public static bool Reload()
     {
         if (!TryLoadExisting(out var loaded)) return false;
