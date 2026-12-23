@@ -124,9 +124,25 @@ public static class GameplayRegressionChecks
         CheckBackupRecovery();
         CheckWorldClock();
         CheckSunriseNest();
+        CheckFinale();
         CheckDialogue();
         CheckAssets();
         Debug.Log("Wissgame regression checks passed: inventory capacity/atomicity/swaps/restore, legacy saves, backup recovery, dialogue migration, asset wiring.");
+    }
+
+    public static void CheckFinale()
+    {
+        var old = new SaveData { version = 5 };
+        old.sunrise.completed.Add("nest");
+        old.inventoryItems.Add(new InventorySaveData { itemID = 9, quantity = 2 });
+        Require(SaveFileStore.TryDeserialize(JsonUtility.ToJson(old), out var data) &&
+            data.version == 6 && !data.birthdayFinaleSeen && data.sunrise.completed.Contains("nest"), "Finale migration");
+        BirthdayFinale.BirthdayFinale.Apply(data);
+        BirthdayFinale.BirthdayFinale.Apply(data);
+        Require(data.birthdayFinaleSeen && data.inventoryItems.Single().quantity == 1, "Exactly one cake");
+        var empty = new SaveData();
+        BirthdayFinale.BirthdayFinale.Apply(empty);
+        Require(empty.birthdayFinaleSeen, "Missing cake at completion");
     }
 
     public static void CheckSunriseNest()
@@ -134,7 +150,7 @@ public static class GameplayRegressionChecks
         for(int version=0;version<5;version++)
         {
             string json="{\"version\":"+version+",\"inventoryItems\":[]}";
-            Require(SaveFileStore.TryDeserialize(json,out var old) && old.version==5 &&
+            Require(SaveFileStore.TryDeserialize(json,out var old) && old.version==6 &&
                     old.sunrise.lastRewardDay==-1 && old.sunrise.completed.Count==0, "Hen save migration "+version);
         }
         var save=new SaveData();
@@ -161,7 +177,7 @@ public static class GameplayRegressionChecks
     public static void CheckWorldClock()
     {
         Require(SaveFileStore.TryDeserialize("{\"version\":3,\"inventoryItems\":[]}", out var old)
-            && old.version == 5 && old.worldClock.started && old.worldClock.day == 0
+            && old.version == 6 && old.worldClock.started && old.worldClock.day == 0
             && old.worldClock.cycleSeconds == 20 && old.worldClock.lastMoonNight == -1, "Version 3 clock migration");
         old.worldClock.day = old.worldClock.lastMoonNight = 3;
         old.worldClock.cowHintShown = true;
@@ -200,7 +216,7 @@ public static class GameplayRegressionChecks
     {
         const string legacy = "{\"playerPosition\":{\"x\":2,\"y\":3,\"z\":0},\"mapBoundary\":\"Farm\",\"inventoryItems\":[{\"itemID\":3,\"slotIndex\":0}]}";
         Require(SaveFileStore.TryDeserialize(legacy, out var data), "Legacy save loads");
-        Require(data.version == 5 && data.inventoryItems[0].quantity == 1, "Legacy quantity migrates");
+        Require(data.version == 6 && data.inventoryItems[0].quantity == 1, "Legacy quantity migrates");
         Require(data.scenes[0].scene == "EnterLobby" && data.scenes[0].playerPosition.x == 2, "Legacy location migrates");
         Require(!SaveFileStore.TryDeserialize("{}", out _), "Incomplete save rejected");
         Require(!SaveFileStore.TryDeserialize("{\"version\":999,\"inventoryItems\":[]}", out _), "Future schema protected");
