@@ -89,6 +89,21 @@ namespace Honeywick
             Require(GameSession.Data.cakeReadyUtcTicks == 0 && MilkMoon.MilkMoonRewards.Count(1) == 1, "Missing sugar");
             GameSession.Data.inventoryItems.Add(saved.Single(i => i.itemID == sugar));
             furnace.Interact();
+            var kitchen = Object.FindAnyObjectByType<HearthKitchen>();
+            Require(kitchen && MilkMoon.MilkMoonRewards.Count(sugar) == 1, "Sugar reserved during preparation");
+            deadline = Time.realtimeSinceStartupAsDouble + 15;
+            for (int i = 0; i <= 5; i++)
+            {
+                if (i < 5) kitchen.Add(i);
+                else kitchen.Stir(4);
+                while (kitchen.Busy)
+                {
+                    Require(Time.realtimeSinceStartupAsDouble < deadline, "Kitchen timeout");
+                    await Task.Delay(40);
+                }
+            }
+            kitchen.Bake();
+            kitchen.Leave();
             Require(GameSession.Reload() && GameSession.Data.cakeReadyUtcTicks > DateTime.UtcNow.Ticks &&
                     MilkMoon.MilkMoonRewards.Count(sugar) == 0, "Baking consumes sugar");
             return "Six sales, quest protection, full bag, insufficient funds, sugar-only purchase, reload and baking passed";

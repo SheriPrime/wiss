@@ -39,7 +39,8 @@ public static class CheckMilkMoon
         var m=new InventoryModel(3);m.TryAdd(4,7,3);var before=m.Snapshot();Require(!m.TryRemoveItem(4,8)&&m.Count(4)==7,"Atomic insufficient wheat");Require(m.TryRemoveItem(4,5)&&m.Count(4)==2,"Remove wheat across stacks");
         foreach(var n in a.song.notes){var r=new Vector3(1,2,0);Require(Vector3.Distance(Firefly.Position(n,r,a.song.Approach(n.hitTime),n.hitTime),r)<.00001,"Bezier exact arrival");}
         foreach(var pair in new[]{(44.999f,1),(45f,2),(74.999f,2),(75f,3),(95f,3)})Require(MilkMoonRewards.MilkFor(pair.Item1)==pair.Item2,"Reward threshold");
-        Require(SaveFileStore.TryDeserialize("{\"version\":2,\"coins\":1,\"inventoryItems\":[],\"scenes\":[]}",out var old)&&old.version==5&&old.milkMoon!=null,"Version 2 migration");
+        Require(MilkMoonRewards.MoonMilkFor(94.999f)==0 && MilkMoonRewards.MoonMilkFor(95)==1, "Moon Milk threshold");
+        Require(SaveFileStore.TryDeserialize("{\"version\":2,\"coins\":1,\"inventoryItems\":[],\"scenes\":[]}",out var old)&&old.version==new SaveData().version&&old.milkMoon!=null,"Version 2 migration");
         return count+" core assertions passed";
     }
     static void Simulate(HitJudge judge,bool typical)
@@ -71,7 +72,7 @@ public static class CheckMilkMoon
             MilkMoonRewards.Return(MilkMoonRewards.Data.results[0]);Require(MilkMoonRewards.Data.returnPending&&MilkMoonRewards.Unacknowledged()==null,"Acknowledged return");
             GameSession.Data.inventoryItems.Add(new InventorySaveData{itemID=4,quantity=1,slotIndex=0});var interrupted=MilkMoonRewards.Begin(1,"EnterLobby",Vector3.zero,a);MilkMoonSession.runId=null;MilkMoonRewards.Reset();MilkMoonRewards.Recover(a);MilkMoonRewards.Recover(a);
             Require(MilkMoonRewards.Data.active==null&&MilkMoonRewards.Data.pending.Count(p=>p.originRunId==interrupted.runId)==1&&MilkMoonRewards.PendingCount==5,"Interrupted run refunded once");
-            Require(SaveFileStore.TryRead(path,out var loaded)&&loaded.version==5&&loaded.milkMoon.pending.Sum(p=>p.remainingQuantity)==5,"Journal serialized");
+            Require(SaveFileStore.TryRead(path,out var loaded)&&loaded.version==new SaveData().version&&loaded.milkMoon.pending.Sum(p=>p.remainingQuantity)==5,"Journal serialized");
             GameSession.Data.inventoryItems.Add(new InventorySaveData{itemID=4,quantity=1,slotIndex=0});
             var cancelled=MilkMoonRewards.Begin(1,"EnterLobby",Vector3.zero,a);MilkMoonRewards.Return(cancelled);MilkMoonRewards.Return(cancelled);
             Require(MilkMoonRewards.PendingCount==5&&MilkMoonRewards.Data.active==null,"Intentional cancellation grants no reward or refund");

@@ -80,6 +80,18 @@ public static class PlayCheckDayNight
             Check(bag.TryAdd(id,1,catalog.StackLimit(id)),"Baking ingredients");
         GameSession.Data.inventoryItems=bag.Snapshot();
         furnace.Interact();
+        var kitchen=Find<HearthKitchen>();
+        Check(kitchen && GameplayState.ModalOpen,"Pod recipe opened");
+        for(int i=0;i<5;i++)
+        {
+            kitchen.Add(i);
+            await Until(()=>!kitchen.Busy);
+        }
+        kitchen.Stir(4);
+        await Until(()=>!kitchen.Busy);
+        kitchen.Bake();
+        kitchen.Leave();
+        Check(MilkMoon.MilkMoonRewards.Count(CocoaCave.CocoaCaveSession.Pod)==0,"Pod consumed");
         long deadline=GameSession.Data.cakeReadyUtcTicks;
         Check(deadline>DateTime.UtcNow.Ticks && GameSession.Data.furnaceLit,"Baking started");
         bed.Interact(); bed.Rest();
