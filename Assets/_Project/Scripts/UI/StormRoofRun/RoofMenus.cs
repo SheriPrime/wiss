@@ -1,11 +1,14 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 using static StormRoofRun.StormCanvas;
 
 namespace StormRoofRun
 {
     public sealed partial class RoofRunGameManager
     {
-        static readonly string[] pauseLabels={"Resume","Restart run","Back to village"};
+        const int HelpRow=2;
+        static readonly string[] pauseLabels={"Resume","Restart run","How to play","Back to village"};
+        int RowCount=>Paused?pauseLabels.Length+StormOptions.names.Length:saved?2:3;
         void Hud(StormCanvas c)
         {
             c.Panel(8,8,89,31,Night);c.Text("Score",16,13,Gold,1,false);c.Text(scoreLabel,16,22,Color.white,2,false);
@@ -38,7 +41,8 @@ namespace StormRoofRun
         }
         Rect Row(int i)
         {
-            if(Paused)return i<3?new Rect(132,46+22*i,216,19):new Rect(132,129+21*(i-3),216,18);
+            if(Paused)return i<pauseLabels.Length?new Rect(132,43+20*i,216,18):
+                new Rect(132,139+19*(i-pauseLabels.Length),216,17);
             return new Rect(131,166+i*25,218,21);
         }
         void Menu(StormCanvas c)
@@ -48,8 +52,8 @@ namespace StormRoofRun
             {
                 c.Panel(104,12,272,246,Brown);c.Panel(107,15,266,240,Night);
                 c.Text("A little rest",240,24,Gold,2);
-                c.Text("Accessibility",240,116,Color.white);
-                c.Text("Arrows + Enter   /   Esc to resume",240,240,Color.white);
+                c.Text("Accessibility",240,126,Color.white);
+                c.Text(helpUnavailable?"Help unavailable. Esc to resume":"Arrows + Enter   /   Esc to resume",240,240,Color.white);
             }
             else
             {
@@ -62,44 +66,48 @@ namespace StormRoofRun
                 c.Text(resultLine,253,130,Gold);
                 if(!saved)c.Text("Save unavailable - try again",240,153,Brown);
             }
-            int rows=Paused?8:saved?2:3;
+            int rows=RowCount;
             for(int i=0;i<rows;i++)
             {
                 var rect=Row(i);
                 bool selected=i==menuRow;
                 c.Panel(rect.x,rect.y,rect.width,rect.height,selected?Gold:Sky);
                 Color fg=selected?Brown:Color.white;
-                if(Paused&&i>=3)
+                if(Paused&&i>=pauseLabels.Length)
                 {
-                    c.Text(StormOptions.names[i-3],rect.x+8,rect.y+6,fg,1,false);
-                    c.Text(StormOptions.Get(i-3)?"On":"Off",rect.xMax-18,rect.y+6,fg);
+                    c.Text(StormOptions.names[i-pauseLabels.Length],rect.x+8,rect.y+6,fg,1,false);
+                    c.Text(StormOptions.Get(i-pauseLabels.Length)?"On":"Off",rect.xMax-18,rect.y+6,fg);
                 }
                 else c.Text(Paused?pauseLabels[i]:i==0?"Run again":i==1?"Back to village":"Retry saving",240,rect.y+6,fg);
             }
         }
         void MenuInput()
         {
-            int rows=Paused?8:saved?2:3;
-            if(Input.GetKeyDown(KeyCode.DownArrow))menuRow=(menuRow+1)%rows;
-            if(Input.GetKeyDown(KeyCode.UpArrow))menuRow=(menuRow+rows-1)%rows;
-            bool choose=Input.GetKeyDown(KeyCode.Return)||Input.GetKeyDown(KeyCode.Space);
-            if(Input.GetMouseButtonDown(0)||Input.touchCount>0&&Input.GetTouch(0).phase==TouchPhase.Began)
+            int rows=RowCount;
+            var keyboard=Keyboard.current;
+            if(keyboard?.downArrowKey.wasPressedThisFrame==true)menuRow=(menuRow+1)%rows;
+            if(keyboard?.upArrowKey.wasPressedThisFrame==true)menuRow=(menuRow+rows-1)%rows;
+            bool choose=keyboard?.enterKey.wasPressedThisFrame==true||keyboard?.spaceKey.wasPressedThisFrame==true;
+            var pointer=Pointer.current;
+            if(pointer?.press.wasPressedThisFrame==true)
             {
-                Vector2 p=view.Pointer(Input.touchCount>0?Input.GetTouch(0).position:(Vector2)Input.mousePosition);
+                Vector2 p=view.Pointer(pointer.position.ReadValue());
                 for(int i=0;i<rows;i++)if(Row(i).Contains(p)){menuRow=i;choose=true;break;}
             }
             if(choose)
             {
-                sound.Play("ui_click");
+                if(!Paused||menuRow!=HelpRow)sound.Play("ui_click");
                 if(Paused)
                 {
                     if(menuRow==0)Pause(false);
                     else if(menuRow==1)Restart();
-                    else if(menuRow==2)Back();
+                    else if(menuRow==HelpRow)OpenLesson();
+                    else if(menuRow==3)Back();
                     else
                     {
-                        StormOptions.Toggle(menuRow-3);
-                        if(menuRow==6)ApplyWindowOption();
+                        int option=menuRow-pauseLabels.Length;
+                        StormOptions.Toggle(option);
+                        if(option==3)ApplyWindowOption();
                     }
                 }
                 else if(menuRow==0)Restart();

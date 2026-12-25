@@ -31,8 +31,9 @@ namespace MilkMoon
         public event Action<Judgement> Judged;
         int previousHeld;
         public HitJudge(SongPattern song,int wheat,bool relaxed,bool tapOnly)
-        { Song=song; Calm=new CalmMeter(10+5*Mathf.Clamp(wheat,1,3)); Status=new byte[song.notes.Count];ResolvedAt=new double[Status.Length];PerfectWindow=relaxed?.105f:.070f;GoodWindow=relaxed?.225f:.150f;TapOnly=tapOnly; }
+        { Song=song; Calm=new CalmMeter(StartingCalm(wheat)); Status=new byte[song.notes.Count];ResolvedAt=new double[Status.Length];PerfectWindow=relaxed?.105f:.070f;GoodWindow=relaxed?.225f:.150f;TapOnly=tapOnly; }
         public bool Complete {get { if(ResolvedHeads!=Status.Length)return false;for(int i=0;i<Status.Length;i++)if(Status[i]==1)return false;return true; } }
+        public static float StartingCalm(int wheat) => 10+5*Mathf.Clamp(wheat,1,3);
         public static float Gain(Grade grade) => grade==Grade.Perfect?1.2f:grade==Grade.Good?.5f:-.3f;
         public void Step(double now,int held)
         {

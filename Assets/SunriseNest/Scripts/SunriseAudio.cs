@@ -16,6 +16,12 @@ namespace SunriseNest
             foreach(var source in loops)source.PlayScheduled(start);
         }
         public void Play(string name,float gain=.65f)=>effects.PlayOneShot(clips[name],M.Sfx*gain);
+        public void Freeze(bool frozen)
+        {
+            foreach(var source in loops)
+                if(frozen)source.Pause();else source.UnPause();
+            if(frozen)effects.Pause();else effects.UnPause();
+        }
         public void Mix(int score,bool paused)
         {
             for(int i=0;i<loops.Length;i++)

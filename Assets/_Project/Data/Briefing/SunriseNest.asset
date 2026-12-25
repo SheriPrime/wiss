@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96caef06b64ff662bbb6261314e9c40c, type: 3}
+  m_Name: SunriseNest
+  m_EditorClassIdentifier: Assembly-CSharp::Briefings.BriefingContent
+  gameId: sunrise_nest
+  steps:
+  - kind: 0
+    target: eggs
+    prompt: 'Both eggs need sunlight
+
+      at the same time.'
+    tapOnlyPrompt: 
+  - kind: 1
+    target: mirror
+    prompt: 'Move the mirror into
+
+      the sunbeam.
+
+      Drag it or press TAB.'
+    tapOnlyPrompt: 
+  - kind: 1
+    target: turn
+    prompt: 'Turn the mirror to
+
+      light the egg.
+
+      Q / E or right-click.'
+    tapOnlyPrompt: 
+  - kind: 1
+    target: jar
+    prompt: 'Split the light with
+
+      the water jar.
+
+      Drag it or press TAB.'
+    tapOnlyPrompt: 
+  - kind: 1
+    target: warm
+    prompt: 'Leave both pieces down.
+
+      Keep both eggs lit.'
+    tapOnlyPrompt: 
+  - kind: 2
+    target: ready
+    prompt: 'Ready to warm the nest?
+
+      More chicks, more eggs!'
+    tapOnlyPrompt: 

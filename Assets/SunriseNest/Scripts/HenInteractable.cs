@@ -24,6 +24,14 @@ namespace SunriseNest
             if(!bag)return;
             bag.Changed+=Deliver;
             Deliver();
+            var request=SunriseSession.returning;
+            SunriseSession.returning=null;
+            if(request!=null)
+            {
+                Offer();
+                if(panel.IsOpen && SunriseSession.Available)
+                    panel.Select(request.help ? (SunriseSession.Resting?1:2) : 0);
+            }
             if(Data.pending>0)ItemPickupUIController.instance?.ShowPopup("Your eggs are safe. Make a little room in your bag.",library.Egg.Icon);
         }
         void Deliver()
@@ -43,7 +51,11 @@ namespace SunriseNest
         public override void Interact()
         {
             if(GameplayState.WorldInputBlocked)return;
-            if(DayNight.WorldClock.Current==DayNight.Phase.Night||DayNight.WorldClock.Current==DayNight.Phase.Dusk)
+            Offer();
+        }
+        void Offer()
+        {
+            if(!SunriseSession.Available)
             {
                 Notice("She is roosting. Come back in the morning.");
                 return;
@@ -54,28 +66,36 @@ namespace SunriseNest
         {
             if(SunriseSession.Resting)
             {
-                panel.Show("A SNUG NEST","She is snug in the warm straw. Come back a little later.",2,panel.Close);
+                panel.Show("A SNUG NEST","She is snug in the warm straw. Come back a little later.",3,panel.Close);
                 panel.Row(0,"Practice anyway",StartVisit);
-                panel.Row(1,"Back",panel.Close);
+                panel.Row(1,"How to play",()=>Visit(true));
+                panel.Row(2,"Back",panel.Close);
                 return;
             }
-            panel.Show("A CHILLY NEST",Data.introduced?"Ready for some sunshine?":"She is too tired to warm all her eggs. Help her catch the morning sun?",3,panel.Close);
+            panel.Show("A CHILLY NEST",Data.introduced?"Ready for some sunshine?":"She is too tired to warm all her eggs. Help her catch the morning sun?",4,panel.Close);
             panel.Row(0,"Help the hen",StartVisit);
             panel.Row(1,"Settings",()=>SunriseSettings.Show(panel,Show));
-            panel.Row(2,"Back",panel.Close);
+            panel.Row(2,"How to play",()=>Visit(true));
+            panel.Row(3,"Back",panel.Close);
         }
-        public void StartVisit()
+        public void StartVisit()=>Visit(false);
+        void Visit(bool help)
         {
-            if(GameplayState.Transitioning)return;
-            if(!library||!library.Ready||!levelLoader||!Application.CanStreamedLevelBeLoaded("SunriseNest"))
+            if(GameplayState.Transitioning||SunriseSession.invitation!=null)return;
+            if(!SunriseSession.Available){panel.Close();Interact();return;}
+            if(!library||!library.Ready||!library.briefing||!levelLoader||!Application.CanStreamedLevelBeLoaded("SunriseNest"))
             {
                 Notice("Her coop is not ready just yet.");
                 return;
             }
-            Data.introduced=true;
-            SunriseSession.Begin();
+            SunriseSession.invitation=new NestInvitation(help);
             panel.Close();
             levelLoader.LoadScene("SunriseNest");
+            if(!GameplayState.Transitioning)
+            {
+                SunriseSession.invitation=null;
+                Show();
+            }
         }
     }
 }

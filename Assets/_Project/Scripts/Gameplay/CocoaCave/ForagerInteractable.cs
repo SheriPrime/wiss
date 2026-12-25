@@ -27,7 +27,18 @@ namespace CocoaCave
             if (bag != null) bag.Changed -= Stow;
             bag = FindAnyObjectByType<InventoryController>();
             bag.Changed += Stow;
-            Stow();
+            var request = Returning;
+            if (request == null || request.village != gameObject.scene.name) { Stow(); return; }
+            Returning = null;
+            face.flipX = request.flip;
+            panel.portrait.rectTransform.localScale = request.portrait;
+            if (request.Help)
+            {
+                returnRawPods = request.raw;
+                Say(request.message);
+                panel.Select(2);
+            }
+            if (request.rejected) Unavailable();
         }
         void Stow() => StowPending(bag);
         public void Interact()
@@ -65,10 +76,17 @@ namespace CocoaCave
         }
         void Say(string line)
         {
-            panel.Show("THE FORAGER", line, 2, panel.Close, true);
+            panel.Show("THE FORAGER", line, 3, panel.Close, true);
             panel.Row(0, "Back", panel.Close);
             panel.Row(1, "Cave settings", Settings);
+            panel.Row(2, "How to play", () => {
+                var gate = FindAnyObjectByType<CaveEntrance>();
+                if (!gate || !Enter(gate.loader, this, line)) { Unavailable(); return; }
+                panel.Close();
+            });
         }
+        internal static void Unavailable() =>
+            ItemPickupUIController.instance?.ShowPopup("The cave is unavailable. Please try again.", null);
         public void Settings()
         {
             panel.Show("CAVE SETTINGS", "Choose how the little glints and chimes guide you.", 3, panel.Close);

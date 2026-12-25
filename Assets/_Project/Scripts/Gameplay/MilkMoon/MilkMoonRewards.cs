@@ -23,13 +23,22 @@ namespace MilkMoon
         public Vector3 returnPoint;
         public int inventoryCapacity=24;
     }
+    // Only survives the scene transition. An invitation is never a paid run or a save record.
+    public sealed class MoonInvitation
+    {
+        public int wheat, night;
+        public string village;
+        public Vector3 anchor;
+        public bool help;
+    }
     public static class MilkMoonSession
     {
+        public static MoonInvitation Invitation, ReturnToFeed;
         public static string runId;
         public static string ReturnNotice;
         public static bool Preview;
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        static void Reset() {runId=null;ReturnNotice=null;Preview=false;MilkMoonRewards.Reset();}
+        static void Reset() {Invitation=ReturnToFeed=null;runId=null;ReturnNotice=null;Preview=false;MilkMoonRewards.Reset();}
     }
     public static class MilkMoonRewards
     {
@@ -38,11 +47,14 @@ namespace MilkMoon
         public static MoonSaveData Data => GameSession.Data.milkMoon ??= new MoonSaveData();
         public static void Reset() {recovered=false;delivering=false;LastSaveSucceeded=true;}
         public static bool Save() {LastSaveSucceeded=GameSession.Save();return LastSaveSucceeded;}
-        public static int MilkFor(float calm)=>calm>=75?3:calm>=45?2:1;
+        public const int RetryWheat = 1;
+        public const int MiddleCalm = 45, HighCalm = 75, BonusCalm = 95;
+        public static int MilkFor(float calm)=>calm>=HighCalm?3:calm>=MiddleCalm?2:1;
+        public static int MoonMilkFor(float calm)=>calm>=BonusCalm?1:0;
         public static int Count(int id) {int count=0;foreach(var e in GameSession.Data.inventoryItems) if(e!=null&&e.itemID==id)count+=e.quantity;return count;}
         public static void SyncInventory(InventoryController inventory)
         {if(inventory!=null){Data.inventoryCapacity=inventory.slotCount;GameSession.Data.inventoryItems=inventory.GetInventoryItems();}}
-        public static RunRecord Begin(int wheat,string scene,Vector3 point,MilkMoonAssets assets,InventoryController inventory=null)
+        public static RunRecord Begin(int wheat,string scene,Vector3 point,MilkMoonAssets assets,InventoryController inventory=null,bool villageEntry=false)
         {
             if(MilkMoonSession.Preview)return new RunRecord{runId="preview",wheatFed=wheat,returnSpawnPoint=point};
             SyncInventory(inventory);
@@ -54,8 +66,8 @@ namespace MilkMoon
             var run=new RunRecord{runId=Guid.NewGuid().ToString("N"),wheatFed=wheat,returnScene=scene,returnSpawnPoint=point};
             Data.active=run;GameSession.Data.inventoryItems=model.Snapshot();
             if(inventory!=null)inventory.SetInventoryItems(GameSession.Data.inventoryItems);
-            // A village payment starts a visit. In-scene retries have no village inventory.
-            if (inventory != null && DayNight.WorldClock.IsNight) DayNight.WorldClock.MarkCowFed();
+            // Deferred village payment uses the inventory captured before travel.
+            if ((inventory != null || villageEntry) && DayNight.WorldClock.IsNight) DayNight.WorldClock.MarkCowFed();
             MilkMoonSession.runId=run.runId;Save();return run;
         }
         public static RunRecord Complete(RunRecord run,float calm,int combo,MilkMoonAssets assets)
@@ -63,10 +75,10 @@ namespace MilkMoon
             if(run==null)return null;
             if(!MilkMoonSession.Preview)
                 foreach(var prior in Data.results)if(prior.runId==run.runId)return prior;
-            run.status="completed";run.finalCalm=Mathf.Clamp(calm,0,100);run.maxCombo=combo;run.milkEarned=MilkFor(run.finalCalm);run.moonMilk=run.finalCalm>=95?1:0;
+            run.status="completed";run.finalCalm=Mathf.Clamp(calm,0,100);run.maxCombo=combo;run.milkEarned=MilkFor(run.finalCalm);run.moonMilk=MoonMilkFor(run.finalCalm);
             if(MilkMoonSession.Preview)return run;
             Data.results.Add(run);Data.active=null;
-            Queue(run,assets.milkId,run.milkEarned,"milk");if(run.moonMilk>0)Queue(run,assets.moonMilkId,1,"moon");Save();return run;
+            Queue(run,assets.milkId,run.milkEarned,"milk");if(run.moonMilk>0)Queue(run,assets.moonMilkId,run.moonMilk,"moon");Save();return run;
         }
         static void Queue(RunRecord run,int id,int amount,string suffix)
         {

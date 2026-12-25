@@ -9,7 +9,7 @@ namespace SunriseNest
         public ModalPanel panel;
         public LevelLoader loader;
         public CatMovement cat;
-        public enum Phase { Intro, Playing, RoundClear, Result }
+        public enum Phase { Intro, Playing, RoundClear, Result, Tutorial }
         public Phase State {get;private set;}
         public Board Board {get;private set;}
         public int Index {get;private set;}
@@ -25,6 +25,7 @@ namespace SunriseNest
         Vector2 spawn;
         PuzzleSupply[] supplies;
         public PuzzleSupply Supply=>supplies[Index];
+        public Vector2 FirstShelf(int index)=>supplies[0].Shelf(index);
         public float Exposure {get;private set;}
         public int Lit {get;private set;}
         float phaseTime,length,repeat;
@@ -36,15 +37,100 @@ namespace SunriseNest
         int resumed;
         static readonly string[] Notes={"harp_c4","harp_d4","harp_e4","harp_g4","harp_a4"};
 
+        NestInvitation entry;
+        NestBriefing lesson;
+        public bool Teaching => lesson!=null;
+        bool suspended;
+        float priorScale;
+
         void Start()
         {
+            // A pause during the opening wipe must not leave the coop covered.
+            foreach(var fade in loader.GetComponentsInChildren<Animator>())
+                fade.updateMode=AnimatorUpdateMode.UnscaledTime;
+            entry=SunriseSession.invitation;
+            SunriseSession.invitation=null;
+            if(entry!=null && !NestBriefing.Ready(this))
+            {
+                State=Phase.Tutorial;
+                Notice("The lesson isn't ready. Let's go back.");
+                return;
+            }
             player=cat.GetComponent<PlayerInteraction>();
             spawn=cat.transform.position;
             supplies=System.Array.ConvertAll(view.rounds,r=>new PuzzleSupply(r,Camera.main,cat.transform));
+            if(entry==null) BeginGame(); // Direct Editor preview stays unrewarded.
+            else
+            {
+                State=Phase.Tutorial;
+                if(!entry.help && library.briefing && library.briefing.Seen) StartVisit();
+                else OpenLesson();
+            }
+        }
+        void BeginGame()
+        {
             sound.Begin(library);
             foreach(var button in panel.buttons)
                 button.onClick.AddListener(()=>sound.Play("ui_click",.32f));
             BeginRound(0);
+        }
+        void StartVisit()
+        {
+            lesson=null;
+            if(entry==null || entry.help)return;
+            if(!entry.Valid || !NestBriefing.Ready(this))
+            {
+                Notice("The morning has changed. Let's check with the hen.");
+                return;
+            }
+            SunriseSession.Begin();
+            GameSession.Data.sunrise.introduced=true;
+            GameSession.Save();
+            entry=null;
+            BeginGame();
+            if(!library.briefing.Seen)library.briefing.MarkStarted();
+        }
+        void Notice(string message)
+        {
+            panel.Show("A LITTLE REST",message,1,CloseLesson);
+            panel.Row(0,"Back",CloseLesson);
+        }
+        void OpenLesson()
+        {
+            if(Teaching)return;
+            bool help=Paused || entry.help;
+            if(Paused && !NestBriefing.Ready(this))
+            {
+                Notice("The lesson isn't ready. Let's go back.");
+                return;
+            }
+            if(Paused)
+            {
+                panel.Close();
+                sound.Freeze(true);
+            }
+            lesson=new NestBriefing(this,help,Paused?SunriseSession.practice:entry.practice,
+                help?CloseLesson:StartVisit,CloseLesson);
+        }
+        void CloseLesson()
+        {
+            lesson=null;
+            if(panel.IsOpen)panel.Close();
+            if(Paused)
+            {
+                sound.Freeze(false);
+                Pause();
+                panel.Select(2);
+                return;
+            }
+            if(entry==null || GameplayState.Transitioning)return;
+            SunriseSession.returning=entry;
+            loader.LoadScene("EnterLobby");
+            if(!GameplayState.Transitioning)
+            {
+                SunriseSession.returning=null;
+                Notice("The path back isn't ready. Please try again.");
+            }
         }
         void BeginRound(int index)
         {
@@ -73,13 +159,15 @@ namespace SunriseNest
         }
         public void Turn(Mirror mirror,int direction)
         {
-            if(Supply.Holding||State!=Phase.Playing||GameplayState.WorldInputBlocked||!ReferenceEquals(player.Selected,mirror)||Time.frameCount==resumed)return;
+            if(State!=Phase.Playing||Supply.Holding||GameplayState.WorldInputBlocked||!ReferenceEquals(player.Selected,mirror)||Time.frameCount==resumed)return;
             int i=mirror.index;
-            Board.angles[i]=(Board.angles[i]+360+direction*15)%360;
+            Supply.Turn(i,direction);
             sound.Play("mirror_turn",.36f);
         }
         void Update()
         {
+            if(Teaching){if(!suspended)lesson.Tick();return;}
+            if(State==Phase.Tutorial)return;
             sound.Mix(Hatched,Paused);
             if(GameplayState.WorldInputBlocked||Time.frameCount==resumed)return;
             if(State==Phase.Playing&&Supply.Handle()){held=0;cat.StopMovement();return;}
@@ -103,7 +191,7 @@ namespace SunriseNest
         }
         void FixedUpdate()
         {
-            if(Paused||GameplayState.Transitioning||State==Phase.Result)return;
+            if(Paused||GameplayState.Transitioning||State==Phase.Result||State==Phase.Tutorial)return;
             float dt=Time.fixedDeltaTime;
             if(State!=Phase.Playing)
             {
@@ -149,6 +237,7 @@ namespace SunriseNest
         }
         void LateUpdate()
         {
+            if(Teaching||State==Phase.Tutorial)return;
             bool active=State==Phase.Playing&&!GameplayState.WorldInputBlocked;
             var selected=active&&!Supply.Holding?player.Selected as Mirror:null;
             float fade=State==Phase.Intro?Mathf.Clamp01(1-phaseTime*2):State==Phase.RoundClear?Mathf.Clamp01((phaseTime-1.65f)*3):0;
@@ -171,43 +260,54 @@ namespace SunriseNest
         }
         public void Replay()
         {
+            if(Teaching||State!=Phase.Result)return;
             panel.Close();
             if(SunriseSession.id!=null)SunriseSession.Begin();
             Hatched=total=Earned=0;
             BeginRound(0);
         }
+        void OnApplicationPause(bool paused)=>OnApplicationFocus(!paused);
         void OnApplicationFocus(bool focus)
         {
+            suspended=!focus;
+            if(Teaching){if(!focus)lesson.Suspend();return;}
+            if(State==Phase.Tutorial)return;
             if(!focus&&supplies!=null&&!Paused&&State!=Phase.Result&&!GameplayState.Transitioning)Pause();
         }
         public void Pause()
         {
+            if(Teaching || State==Phase.Tutorial)return;
+            if(!Paused)priorScale=Time.timeScale;
             cat.StopMovement();
             Supply.Drop(true);
             Paused=true;
             Time.timeScale=0;
             held=0;
-            panel.Show("A LITTLE REST","The sunlight will wait for you.",3,Resume);
+            panel.Show("A LITTLE REST","The sunlight will wait for you.",4,Resume);
             panel.Row(0,"Resume",Resume);
             panel.Row(1,"Settings",()=>SunriseSettings.Show(panel,Pause));
-            panel.Row(2,"Back to village",Leave);
+            panel.Row(2,"How to play",OpenLesson);
+            panel.Row(3,"Back to village",Leave);
         }
         public void Resume()
         {
+            if(Teaching||!Paused)return;
             resumed=Time.frameCount;
             panel.Close();
             Paused=false;
-            Time.timeScale=1;
+            Time.timeScale=priorScale;
         }
         public void Leave()
         {
-            Resume();
+            if(Teaching||State==Phase.Tutorial||GameplayState.Transitioning)return;
+            if(Paused)Resume();else panel.Close();
             SunriseSession.Reset();
             loader.LoadScene("EnterLobby");
         }
         void OnDestroy()
         {
-            if(Paused)Time.timeScale=1;
+            lesson?.Dispose();
+            if(Paused)Time.timeScale=priorScale;
         }
     }
 }

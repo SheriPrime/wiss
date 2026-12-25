@@ -16,6 +16,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 3e1ecc5d7dc783a5c9d1e63c708cc367, type: 2}
   - {fileID: 11400000, guid: 25414260ceb653f398643b69d0f389fc, type: 2}
   - {fileID: 11400000, guid: 90e8e182f9c9a859483460425bdd239e, type: 2}
+  briefing: {fileID: 11400000, guid: eda398aeeef675d97b60a84b4a6f9d03, type: 2}
   textures:
   - {fileID: 2800000, guid: ab40d81c4ef64abe3b1a641147657eeb, type: 3}
   - {fileID: 2800000, guid: 6cd36e7119ba5ffd5a6ce9bf49b7e4f7, type: 3}

@@ -6,6 +6,7 @@ namespace SunriseNest
     public sealed class SunriseLibrary : ScriptableObject
     {
         public RoundDefinition[] rounds;
+        public Briefings.BriefingContent briefing;
         public Texture2D[] textures;
         public AudioClip[] clips;
         public MilkMoon.MilkMoonAssets shared;

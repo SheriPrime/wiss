@@ -44,10 +44,13 @@ namespace StormRoofRun
     public sealed class RoofCourse
     {
         public const float Tutorial = 186.667f;
+        public const float FirstGap=2.6f, RepairSpeed=.2f;
+        public const int MinTaps=2, MaxTaps=4;
         public readonly RoofEvent[] events = new RoofEvent[192];
         public int count, eligible;
         public static float Speed(float time) => Mathf.Lerp(9,13,time/120);
-        public static float Length(float window) => Mathf.Max(24, window*.2f*13 + 14);
+        public static float RepairTravel(float window) => window*RepairSpeed*Speed(120);
+        public static float Length(float window) => Mathf.Max(24, RepairTravel(window) + 14);
         public RoofCourse()
         {
             for (int i=0;i<events.Length;i++) events[i]=new RoofEvent();
@@ -64,7 +67,7 @@ namespace StormRoofRun
             count=eligible=0;
             var rng=new Random(seed);
             Add(Hazard.Chimney,65);
-            Add(Hazard.Gap,128,0,2.6f);
+            Add(Hazard.Gap,128,0,FirstGap);
             // Random phase with bounded drift keeps runs reproducible without long dry spells.
             double credit=rng.NextDouble();
             int previous=-1;
@@ -80,7 +83,7 @@ namespace StormRoofRun
                     previous=e.variant;
                     e.count=rng.Next(2,5);
                     e.lane=rng.Next(3);
-                    for (int i=0;i<e.count;i++) e.hits[i]=e.required[i]=rng.Next(2,5);
+                    for (int i=0;i<e.count;i++) e.hits[i]=e.required[i]=rng.Next(MinTaps,MaxTaps+1);
                     // Reserve the long option even if it is enabled in a later pause.
                     e.length=Length(e.Window(true))-8;
                     z+=Mathf.Max(0,e.length+8+8-44);

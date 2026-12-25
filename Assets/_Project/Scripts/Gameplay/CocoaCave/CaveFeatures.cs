@@ -62,17 +62,23 @@ namespace CocoaCave
         }
         public void Show(float distance, float radius, bool nudge)
         {
-            shell.enabled = distance <= radius;
             if (Time.time >= next)
             {
                 until = Time.time + .15f;
                 next = Time.time + UnityEngine.Random.Range(2f,3f);
             }
-            glint.enabled = shell.enabled && (Time.time < until || nudge);
+            Draw(distance, radius, Time.time < until, nudge, Time.time);
+        }
+        public static bool InReach(float distance, float radius) => distance <= Mathf.Min(.68f, radius);
+        public const float NudgeDelay = 45, NudgeDuration = 2;
+        public void Draw(float distance, float radius, bool sparkle, bool nudge, float time)
+        {
+            shell.enabled = distance <= radius;
+            glint.enabled = shell.enabled && (sparkle || nudge);
             if (!shell.enabled) return;
             shell.color = new Color(1,1,1,Mathf.SmoothStep(.18f,.92f,Mathf.InverseLerp(radius,.45f,distance)));
             float alpha = Data.warmerHints ? 1 : .62f;
-            if (nudge) alpha = Mathf.Min(1,alpha + .18f + .17f * Mathf.Cos(Time.time * 6));
+            if (nudge) alpha = Mathf.Min(1,alpha + .18f + .17f * Mathf.Cos(time * 6));
             glint.color = new Color(1,1,1,alpha);
             glint.transform.localScale = Vector3.one * (Data.warmerHints ? 1 : .5f);
         }

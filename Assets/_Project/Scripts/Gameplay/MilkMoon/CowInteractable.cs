@@ -27,24 +27,54 @@ namespace MilkMoon
             if(count==0)
             {panel.Show("A HUNGRY FRIEND","She is hungry. Bring some ripe wheat.",1,panel.Close,true);panel.Row(0,"Back",panel.Close);return;}
             fed=Mathf.Clamp(fed,1,Mathf.Min(3,count));
-            panel.Show("A LITTLE LULLABY","She seems restless. Feed her ripe wheat?",4,panel.Close,true);
+            panel.Show("A LITTLE LULLABY","She seems restless. Feed her ripe wheat?",5,panel.Close,true);
             panel.Row(0,"Wheat   <  "+fed+"  >",()=>Change(1),Change);
-            panel.Row(1,"Feed and sing",Feed);panel.Row(2,"Settings",()=>panel.Settings(ShowFeed));panel.Row(3,"Back",panel.Close);panel.Select(1);
+            panel.Row(1,"Feed and sing",()=>Visit(false));
+            panel.Row(2,"Settings",()=>panel.Settings(ShowFeed));
+            panel.Row(3,"How to play",()=>Visit(true));
+            panel.Row(4,"Back",panel.Close);
+            panel.Select(1);
         }
+
+        public void RestoreFeed(InventoryController bag, MoonInvitation request)
+        {
+            inventory = bag;
+            fed = request.wheat;
+            ShowFeed();
+            panel.Select(request.help ? 3 : 1);
+        }
+
         void Change(int delta)
         {fed=Mathf.Clamp(fed+delta,1,Mathf.Min(3,inventory.Model.Count(assets.wheatId)));panel.Label(0,"Wheat   <  "+fed+"  >");}
-        public void Feed()
+
+        void Visit(bool help)
         {
-            if (!isActiveAndEnabled || GameplayState.Transitioning || !DayNight.WorldClock.IsNight || DayNight.WorldClock.Used) return;
-            int previousNight = DayNight.WorldClock.Data.lastMoonNight;
-            string error=assets.song.Validate();
-            if(error!=null||loader==null||!Application.CanStreamedLevelBeLoaded("MilkMoon"))
-            {panel.Show("A LITTLE REST","Her meadow is not ready just yet. You keep your wheat.",1,panel.Close);panel.Row(0,"Back",panel.Close);Debug.LogWarning(error??"Milk Moon scene or fade loader is unavailable.");return;}
-            MilkMoonSession.Preview=false;
-            var run=MilkMoonRewards.Begin(fed,gameObject.scene.name,returnAnchor.position,assets,inventory);
-            if(run==null){ShowFeed();return;}
-            panel.Close();loader.LoadScene("MilkMoon");
-            if(!GameplayState.Transitioning){DayNight.WorldClock.Data.lastMoonNight=previousNight;MilkMoonRewards.RefundRejected(run,assets);MilkMoonRewards.Deliver(inventory,assets);}
+            if (GameplayState.Transitioning || MilkMoonSession.Invitation != null) return;
+            if (!isActiveAndEnabled || !DayNight.WorldClock.IsNight || DayNight.WorldClock.Used)
+            {
+                panel.Close();
+                return;
+            }
+            if (inventory.Model.Count(assets.wheatId) < fed) { ShowFeed(); return; }
+            if (!assets.song || assets.song.Validate() != null || !assets.briefing || !loader ||
+                !Application.CanStreamedLevelBeLoaded("MilkMoon"))
+            {
+                panel.Show("A LITTLE REST","Her meadow is not ready just yet. You keep your wheat.",1,ShowFeed);
+                panel.Row(0,"Back",ShowFeed);
+                return;
+            }
+            MilkMoonRewards.SyncInventory(inventory);
+            MilkMoonSession.Preview = false;
+            MilkMoonSession.Invitation = new MoonInvitation
+            {
+                wheat = fed, night = DayNight.WorldClock.Data.day, help = help,
+                village = gameObject.scene.name, anchor = returnAnchor.position
+            };
+            panel.Close();
+            loader.LoadScene("MilkMoon");
+            if (GameplayState.Transitioning) return;
+            MilkMoonSession.Invitation = null;
+            ShowFeed();
         }
     }
 }

@@ -42,7 +42,9 @@ public class TilemapFarming : MonoBehaviour
         {
             if (inventory == null || !inventory.TryRemoveItem(StormRoofRun.StormSave.Seeds, 1))
             {
-                ItemPickupUIController.instance?.ShowPopup("Need seeds? Help fix roofs in the village!", null);
+                ItemPickupUIController.instance?.ShowPopup(GameSession.Data.storm.introduced
+                    ? "Need seeds? Help fix roofs in the village!"
+                    : "You’ll need Wheat Seeds to plant here.", null);
                 return true;
             }
             crops[cell] = new CropState { definition = wheatCrop, stage = 0, nextStageTime = Time.time + Mathf.Max(0.1f, wheatCrop.secondsPerStage) };

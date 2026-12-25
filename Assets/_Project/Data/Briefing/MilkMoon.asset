@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96caef06b64ff662bbb6261314e9c40c, type: 3}
+  m_Name: MilkMoon
+  m_EditorClassIdentifier: Assembly-CSharp::Briefings.BriefingContent
+  gameId: milk_moon
+  steps:
+  - kind: 0
+    target: cow
+    prompt: 'Let''s help her settle down
+
+      with a lullaby.'
+    tapOnlyPrompt: 
+  - kind: 0
+    target: rings
+    prompt: Match the ring to its key.
+    tapOnlyPrompt: 
+  - kind: 1
+    target: catch
+    prompt: Catch the firefly!
+    tapOnlyPrompt: 
+  - kind: 1
+    target: trail
+    prompt: Hold until the trail ends.
+    tapOnlyPrompt: Tap once for a long note.
+  - kind: 0
+    target: calm
+    prompt: More calm, more milk.
+    tapOnlyPrompt: 
+  - kind: 2
+    target: ready
+    prompt: 'Ready to sing?
+
+      Press ESC to pause.'
+    tapOnlyPrompt: 

@@ -19,6 +19,7 @@ namespace StormRoofRun
         float sway;
         Vector3 decorOrigin;
         Transform decor;
+        internal static bool StartRejected;
         StormSave Data => GameSession.Data.storm;
 
         void OnEnable()=>SaveController.Restored+=Restore;
@@ -41,6 +42,11 @@ namespace StormRoofRun
             {
                 GameSession.Save();
                 ItemPickupUIController.instance?.ShowPopup("Seeds saved! Make room in your bag.",library.seeds);
+            }
+            if(StartRejected)
+            {
+                StartRejected=false;
+                ItemPickupUIController.instance?.ShowPopup("Roof Run unavailable. Please try again.",null);
             }
             neighbour.gameObject.SetActive(Data.introduced);
             ready=true;
@@ -81,7 +87,10 @@ namespace StormRoofRun
         void Travel()
         {
             if(leaving||GameplayState.Transitioning)return;
+            // The story survives backing out of the tutorial. This handoff does not.
+            bool introduced=Data.introduced;
             Data.introduced=true;
+            RoofRunGameManager.FromVillage=true;
             loader.LoadScene("RoofRun");
             leaving=GameplayState.Transitioning;
             if(leaving)
@@ -91,7 +100,8 @@ namespace StormRoofRun
             }
             else
             {
-                Data.introduced=false;
+                RoofRunGameManager.FromVillage=false;
+                Data.introduced=introduced;
                 playing=ownsModal=GameplayState.ModalOpen=false;
                 elapsed=film=held=0;
             }

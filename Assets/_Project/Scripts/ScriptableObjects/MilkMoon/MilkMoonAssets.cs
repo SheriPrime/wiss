@@ -6,6 +6,7 @@ namespace MilkMoon
     public class MilkMoonAssets:ScriptableObject
     {
         public SongPattern song;
+        public Briefings.BriefingContent briefing;
         public TMP_FontAsset font;
         public Sprite[] cow, firefly, fireflyBig, ringsHit, ripples, stars, grass, buckets, arrows;
         public Sprite ring, moon, moonGlow, sky, calmSky, farHill, nearHill, sparkle, trail, holdTrail, bucketGlow, milkDrop, milk, moonMilk, card, button, barFrame, barFill, portrait;

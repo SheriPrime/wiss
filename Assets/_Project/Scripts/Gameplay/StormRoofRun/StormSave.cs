@@ -6,6 +6,7 @@ namespace StormRoofRun
     public sealed class StormSave
     {
         public const int Seeds = 8;
+        public const int GoalSeeds=5, BonusSeeds=7, BonusPercent=90;
         public bool introduced;
         public int pending;
         public List<string> completed = new List<string>();
@@ -13,7 +14,7 @@ namespace StormRoofRun
         public int Complete(string id, bool won, int fixedRoofs, int total)
         {
             if (string.IsNullOrEmpty(id) || completed.Contains(id)) return 0;
-            int reward = !won ? 2 : total > 0 && fixedRoofs * 10 >= total * 9 ? 7 : 5;
+            int reward = !won ? 2 : total > 0 && fixedRoofs * 100 >= total * BonusPercent ? BonusSeeds : GoalSeeds;
             completed.Add(id);
             pending += reward;
             return reward;

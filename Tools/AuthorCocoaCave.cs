@@ -51,6 +51,8 @@ namespace CocoaCave
             if(!unlit || Frames("cave_wall_tiles").Length!=24) throw new Exception("Check sprite imports");
             var scene=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
             game=G("Glowing Cave of Cocoa").AddComponent<CaveGameManager>();
+            game.briefing=Load<Briefings.BriefingContent>(Root+"Data/Briefing/CocoaCave.asset");
+            if(!game.briefing)throw new Exception("Missing cave tutorial");
             Terrain();
             Features();
             Player();
@@ -273,9 +275,9 @@ namespace CocoaCave
             AudioSource Loop(string name,float volume=0)
             {
                 var source=G(name).AddComponent<AudioSource>();
-                source.clip=Clip(name);source.loop=true;source.volume=volume;return source;
+                source.playOnAwake=false;source.clip=Clip(name);source.loop=true;source.volume=volume;return source;
             }
-            Loop("cave_ambience_loop",.35f);
+            game.ambience=Loop("cave_ambience_loop",.35f);
             game.sound=new HintAudio{hint=Loop("pod_hint_chime_loop"),hum=Loop("mushroom_recharge_hum"),effects=game.gameObject.AddComponent<AudioSource>(),pickup=Clip("pod_collect_chime"),low=Clip("low_light_cue"),finish=MilkMoon.MilkMoonAssets.Load().complete};
         }
         static void Hud()

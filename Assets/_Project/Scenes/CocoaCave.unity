@@ -38848,7 +38848,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 2f701666bc601c8bf85a856f86d40c57, type: 3}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 0
   m_Pitch: 1
   Loop: 1
@@ -54369,7 +54369,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 3053a8de70de8f17cb9a1cbe9ee1ad6c, type: 3}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 0
   m_Pitch: 1
   Loop: 1
@@ -61137,6 +61137,8 @@ MonoBehaviour:
   - {fileID: 1486839795}
   - {fileID: 890818456}
   - {fileID: 456672756}
+  briefing: {fileID: 11400000, guid: 091debe8fc49f6f189dde30e9cf2fda7, type: 2}
+  ambience: {fileID: 1935518697}
 --- !u!4 &1871363483
 Transform:
   m_ObjectHideFlags: 0
@@ -61756,7 +61758,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 92c4accef05d42bc48112e4e3d246495, type: 3}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 0.35
   m_Pitch: 1
   Loop: 1

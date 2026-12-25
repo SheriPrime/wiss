@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace StormRoofRun
 {
@@ -8,7 +9,7 @@ namespace StormRoofRun
         public StormLibrary library;
         public LevelLoader loader;
         public RunRules rules=new RunRules();
-        public enum Phase { Running, Repair, Finishing, Result, Leaving }
+        public enum Phase { Running, Repair, Finishing, Result, Leaving, Tutorial }
         public Phase State { get; private set; }
         public bool Paused { get; private set; }
         public float Elapsed { get; private set; }
@@ -29,7 +30,19 @@ namespace StormRoofRun
         float lastThunder,points,worldTime,distance,finish,window,remaining,slow,baseStep,baseScale;
         float laneFrom,laneX,laneTime,laneBuffer,jumpBuffer,air,stumble,scramble,immune,dust,notice;
         bool won,saved,focused=true;
-        float Radius=>StormOptions.Large?20.8f:16;
+        const float LaneSeconds=.12f, JumpSeconds=.55f;
+        static float CircleRadius=>StormOptions.Large?20.8f:16;
+        float Radius=>CircleRadius;
+        static float JumpHeight(float timeLeft)=>timeLeft<=0?0:6.4f*(timeLeft/JumpSeconds)*(1-timeLeft/JumpSeconds);
+        static float Pace(float amount)=>Mathf.Lerp(1,RoofCourse.RepairSpeed,amount);
+        internal static bool FromVillage;
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetTravel()=>FromVillage=StormVillageDirector.StartRejected=false;
+        RoofLesson lesson;
+        public bool Teaching=>lesson!=null;
+        bool waitForRelease,helpUnavailable;
+        int ignoreFrame=-1;
+
         void ApplyWindowOption()
         {
             if(State!=Phase.Repair)return;
@@ -42,13 +55,63 @@ namespace StormRoofRun
             baseStep=Time.fixedDeltaTime; baseScale=Time.timeScale;
             StormOptions.Load();
             view=StormCanvas.Create(transform,library.atlas,library.map,Draw);
-            sound=new StormSound(gameObject,library,false);
-            loader.transition.GetComponentInParent<Canvas>().sortingOrder=300;
+            foreach(var layer in loader.GetComponentsInChildren<Canvas>(true))layer.sortingOrder=300;
+            foreach(var fade in loader.GetComponentsInChildren<Animator>(true))fade.updateMode=AnimatorUpdateMode.UnscaledTime;
+            // The wipes are visual. Their transparent images must not intercept the lesson.
+            foreach(var graphic in loader.GetComponentsInChildren<UnityEngine.UI.Graphic>(true))graphic.raycastTarget=false;
+            bool invited=FromVillage;
+            FromVillage=false;
+            if(!invited){Restart();return;} // Direct Editor preview never records a first visit.
+            State=Phase.Tutorial;
+            if(library.briefing && library.briefing.Seen)StartVisit();
+            else OpenLesson();
+        }
+        void OpenLesson()
+        {
+            if(Teaching)return;
+            if(!RoofLesson.Available(this))
+            {
+                if(Paused)helpUnavailable=true;
+                else RejectVisit();
+                return;
+            }
+            waitForRelease=SpaceHeld;
+            lesson=new RoofLesson(this,Paused);
+            view.SetVerticesDirty();
+        }
+        static bool SpaceHeld=>Input.GetKey(KeyCode.Space) || Keyboard.current?.spaceKey.isPressed==true;
+        void CloseLesson()
+        {
+            lesson=null;
+            ignoreFrame=Time.frameCount;
+            if(Paused)
+            {
+                menuRow=HelpRow;
+                view.SetVerticesDirty();
+            }
+            else Back();
+        }
+        void RejectVisit()
+        {
+            StormVillageDirector.StartRejected=true;
+            Back();
+        }
+        void StartVisit()
+        {
+            lesson=null;
+            if(!GameSession.Data.storm.introduced || !library.briefing || rules.target<=0 || rules.limit<=0)
+            {
+                RejectVisit();
+                return;
+            }
             Restart();
+            if(!library.briefing.Seen)library.briefing.MarkStarted();
         }
         public void Restart()
         {
-            if(State==Phase.Leaving)return;
+            if(Teaching||State==Phase.Leaving)return;
+            ignoreFrame=Time.frameCount;
+            sound??=new StormSound(gameObject,library,false);
             runId=Guid.NewGuid().ToString("N");
             Seed=runId.GetHashCode();
             course.Generate(Seed);
@@ -59,7 +122,7 @@ namespace StormRoofRun
             cursor=lane=queuedLane=streak=best=Repairs=Attempted=reward=menuRow=0;
             lastThunder=0;
             points=Elapsed=worldTime=distance=finish=remaining=slow=laneFrom=laneX=laneBuffer=jumpBuffer=air=0;
-            stumble=scramble=immune=dust=notice=0; laneTime=.12f;
+            stumble=scramble=immune=dust=notice=0; laneTime=LaneSeconds;
             repair=null; scoreLabel="0";
             Array.Clear(floats,0,floats.Length);
             sound.Reset();sound.Mix(0);Clock();
@@ -67,33 +130,50 @@ namespace StormRoofRun
         }
         void Clock()
         {
-            float scale=1-.8f*slow;
+            float scale=Pace(slow);
             Time.timeScale=Paused?0:scale;
             Time.fixedDeltaTime=baseStep*scale;
         }
         void RestoreClock() { Time.timeScale=baseScale;Time.fixedDeltaTime=baseStep; }
         void OnDisable()=>RestoreClock();
+        void OnDestroy()=>lesson?.Dispose();
         void OnApplicationFocus(bool active)
         {
             focused=active;
-            if(!active)Pause(true);
+            if(!active)
+            {
+                if(Teaching)lesson.Suspend();
+                else Pause(true);
+            }
         }
-        void OnApplicationPause(bool suspended) { if(suspended)Pause(true); }
+        void OnApplicationPause(bool suspended)=>OnApplicationFocus(!suspended);
         public void Pause(bool pause)
         {
-            if(State>=Phase.Finishing||Paused==pause)return;
+            if(Teaching||State>=Phase.Finishing||Paused==pause)return;
             Paused=pause;menuRow=0;
             sound.Pause(pause);Clock();view.SetVerticesDirty();
         }
         public void Back()
         {
-            if(State==Phase.Leaving)return;
+            if(Teaching||State==Phase.Leaving)return;
             State=Phase.Leaving;RestoreClock();
-            sound.Mix(0,0,0); loader.LoadScene("EnterLobby");
+            sound?.Mix(0,0,0); loader.LoadScene("EnterLobby");
         }
         void Update()
         {
-            if(State==Phase.Leaving||!focused)return;
+            if(State==Phase.Leaving||!focused||Time.frameCount==ignoreFrame)return;
+            if(Teaching)
+            {
+                if(waitForRelease)
+                {
+                    if(!SpaceHeld){waitForRelease=false;lesson.ReleaseSkip();}
+                    return;
+                }
+                lesson.Tick();
+                view.SetVerticesDirty();
+                return;
+            }
+            if(State==Phase.Tutorial)return;
             if(Input.GetKeyDown(KeyCode.Escape)&&State<Phase.Finishing){Pause(!Paused);return;}
             if(Paused||State==Phase.Result){MenuInput();return;}
             float dt=Time.unscaledDeltaTime;
@@ -112,7 +192,7 @@ namespace StormRoofRun
         {
             bool fixing=State==Phase.Repair;
             slow=Mathf.MoveTowards(slow,fixing?1:0,dt/(fixing?.25f:.3f));
-            float scaled=dt*(1-.8f*slow);
+            float scaled=dt*(Pace(slow));
             worldTime+=scaled; notice-=dt;dust-=scaled;
             for(int i=0;i<swing.Length;i++)swing[i]-=dt;
             for(int i=0;i<floats.Length;i++)floats[i].life-=dt;
@@ -166,17 +246,17 @@ namespace StormRoofRun
                 air-=dt;
                 if(air<=0){dust=.2f;sound.Play("land_soft");}
             }
-            if(scramble<=0&&laneBuffer>0&&laneTime>=.12f)
+            if(scramble<=0&&laneBuffer>0&&laneTime>=LaneSeconds)
             {
                 laneFrom=lane;lane=Mathf.Clamp(lane+queuedLane,-1,1);
                 laneBuffer=0;laneTime=0;
                 if(lane!=laneFrom)sound.Play("lane_swish");
             }
             laneTime+=dt;laneBuffer-=dt;
-            laneX=Mathf.SmoothStep(laneFrom,lane,laneTime/.12f);
+            laneX=Mathf.SmoothStep(laneFrom,lane,laneTime/LaneSeconds);
             if(scramble<=0&&jumpBuffer>0&&air<=0)
             {
-                air=.55f;jumpBuffer=0;sound.Play("jump");
+                air=JumpSeconds;jumpBuffer=0;sound.Play("jump");
             }
             jumpBuffer-=dt;
         }
@@ -200,7 +280,7 @@ namespace StormRoofRun
             {
                 State=Phase.Repair;repair=e;Attempted++;
                 remaining=window=e.Window(StormOptions.Long);
-                laneX=laneFrom=lane;laneTime=.12f;
+                laneX=laneFrom=lane;laneTime=LaneSeconds;
                 air=jumpBuffer=laneBuffer=0;
                 Array.Clear(swing,0,swing.Length);
                 sound.Play("wood_creak");
@@ -212,7 +292,7 @@ namespace StormRoofRun
             else Clean();
             cursor++;
         }
-        float Height=>air<=0?0:6.4f*(air/.55f)*(1-air/.55f);
+        float Height=>JumpHeight(air);
         void Clean(){best=Mathf.Max(best,++streak);}
         void Add(float delta)
         {
@@ -228,7 +308,7 @@ namespace StormRoofRun
             for(int i=0;i<Input.touchCount;i++)
             {
                 var touch=Input.GetTouch(i);
-                if(touch.phase==TouchPhase.Began)Tap(view.Pointer(touch.position));
+                if(touch.phase==UnityEngine.TouchPhase.Began)Tap(view.Pointer(touch.position));
             }
         }
         void Tap(Vector2 p)

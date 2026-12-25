@@ -43,8 +43,22 @@ namespace SunriseNest
         }
     }
 
+    // Travel context only. Never stored in SunriseSave or counted as a visit.
+    public sealed class NestInvitation
+    {
+        public readonly int morning=SunriseSession.Morning;
+        public readonly bool practice=SunriseSession.Resting;
+        public readonly bool help;
+        public NestInvitation(bool help) => this.help=help;
+        public bool Valid => SunriseSession.Available && morning==SunriseSession.Morning &&
+            practice==SunriseSession.Resting;
+    }
+
     public static class SunriseSession
     {
+        public static NestInvitation invitation, returning;
+        public static bool Available => DayNight.WorldClock.Current==DayNight.Phase.Dawn ||
+            DayNight.WorldClock.Current==DayNight.Phase.Day;
         public static string id;
         public static bool practice;
         // Dawn belongs to the following morning even though the village rolls over at Day.
@@ -56,6 +70,6 @@ namespace SunriseNest
             practice=Resting;
         }
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        public static void Reset(){id=null;practice=true;}
+        public static void Reset(){id=null;practice=true;invitation=returning=null;}
     }
 }

@@ -1,11 +1,13 @@
 using UnityEngine;
+using System.Linq;
+using Briefings;
 using static CocoaCave.CocoaCaveSession;
 
 namespace CocoaCave
 {
     public class CaveGameManager : MonoBehaviour
     {
-        public enum Phase { Entering, Exploring, Complete }
+        public enum Phase { Entering, Exploring, Complete, Tutorial, Leaving }
         public Phase State { get; private set; }
         public Transform cat, view;
         public Door exit;
@@ -23,12 +25,96 @@ namespace CocoaCave
         CocoaPodTracker tracker;
         float entered, lastFind, nudgeUntil;
 
+        public BriefingContent briefing;
+        public AudioSource ambience;
+        Invitation request;
+        CaveLesson lesson;
+        public bool Teaching => lesson != null;
+        bool focused = true;
+        LevelLoader loader;
+        bool Ready => cat && cat.GetComponent<CatMovement>() && cat.GetComponent<SpriteRenderer>() &&
+            cat.GetComponent<Animator>() && view && exit && exit.GetComponents<BoxCollider2D>().Any(c => c.isTrigger) &&
+            lantern.glow && ambience && sound.hint && sound.hum && hud.count && hud.fill && hud.intro &&
+            pods.Length == Goal && pods.All(p => p.shell && p.glint) &&
+            mushrooms.Length > 0 && mushrooms.All(m => m.cap && m.glow && m.frames.Length >= 3) &&
+            patches.Length > 0 && patches.All(p => p.pool && p.shadow) &&
+            motes.Length > 0 && motes.All(m => m.mote) && moteFrames.Length >= 2;
+
+        void Awake()
+        {
+            request = Incoming;
+            Incoming = null;
+            if (request == null) return;
+            State = Phase.Tutorial;
+            loader = exit && exit.levelLoader ? exit.levelLoader : FindAnyObjectByType<LevelLoader>();
+            if (!Ready) return;
+            exit.levelLoader = loader;
+            exit.sceneToLoad = request.village;
+            foreach (var canvas in loader.GetComponentsInChildren<Canvas>(true)) canvas.sortingOrder = 300;
+            foreach (var graphic in loader.GetComponentsInChildren<UnityEngine.UI.Graphic>(true))
+                graphic.raycastTarget = false;
+            // Hide whole objects, including the shale and glint children.
+            SetWorld(false);
+            hud.intro.alpha = 0;
+        }
+        void SetWorld(bool active)
+        {
+            cat.gameObject.SetActive(active);
+            exit.enabled = active;
+            foreach (var pod in pods) pod.shell.gameObject.SetActive(active);
+            foreach (var mushroom in mushrooms) mushroom.cap.gameObject.SetActive(active);
+            foreach (var mote in motes) mote.mote.gameObject.SetActive(active);
+            foreach (var patch in patches) patch.pool.gameObject.SetActive(active);
+        }
         void Start()
+        {
+            if (request == null) { Explore(); return; }
+            if (GameplayState.Transitioning) return;
+            Open();
+        }
+        void Open()
+        {
+            if (!loader || !Ready || !briefing) { Return(true); return; }
+            if (!request.Help && briefing.Seen) { StartVisit(); return; }
+            if (!CaveLesson.Available(this)) { Return(true); return; }
+            lesson = new CaveLesson(this, request.raw, request.Help, StartVisit, () => Return(false));
+        }
+        void Return(bool rejected)
+        {
+            lesson = null;
+            State = Phase.Leaving;
+            request.rejected = rejected;
+            Returning = request;
+            if (loader) loader.LoadScene(request.village);
+            else UnityEngine.SceneManagement.SceneManager.LoadScene(request.village);
+        }
+        void StartVisit()
+        {
+            lesson = null;
+            if (!Ready || !briefing || !BeginVisit(request)) { Return(true); return; }
+            SetWorld(true);
+            Explore();
+            if (!briefing.Seen) briefing.MarkStarted();
+        }
+        void OnDestroy() => lesson?.Dispose();
+        void OnApplicationFocus(bool active)
+        {
+            focused = active;
+            lesson?.Focus(active);
+        }
+        void OnApplicationPause(bool paused) => OnApplicationFocus(!paused);
+
+        void Explore()
         {
 #if UNITY_EDITOR
             // Direct scene previews use the editor's isolated save.
-            if (Data.quest == ForagerCocoaQuest.NotStarted) Data.quest = ForagerCocoaQuest.Active;
+            if (request == null && Data.quest == ForagerCocoaQuest.NotStarted) Data.quest = ForagerCocoaQuest.Active;
 #endif
+            State = Data.Count == Goal ? Phase.Complete : Phase.Exploring;
+            if (ambience) ambience.Play();
+            sound.hint.Play();
+            sound.hum.Play();
+            lantern.Tick(Meter.Value,false,0);
             entered = lastFind = Time.time;
             tracker = new CocoaPodTracker();
             exit.sceneToLoad = Data.returnScene;
@@ -43,6 +129,14 @@ namespace CocoaCave
 
         void Update()
         {
+            if (State == Phase.Leaving) return;
+            if (State == Phase.Tutorial)
+            {
+                if (!focused || GameplayState.Transitioning) return;
+                if (lesson == null) Open();
+                else lesson.Tick();
+                return;
+            }
             float dt = Time.deltaTime, t = Time.time;
             Vector2 point = cat.position;
             hud.intro.alpha = Mathf.Clamp01(6 - (t - entered));
@@ -74,7 +168,7 @@ namespace CocoaCave
                 var pod = pods[i];
                 if (pod.Taken) continue;
                 float d = Vector2.Distance(point,pod.shell.transform.position);
-                if (d <= Mathf.Min(.68f,lantern.Radius) && tracker.Collect(i))
+                if (CocoaPod.InReach(d,lantern.Radius) && tracker.Collect(i))
                 {
                     lastFind = t;
                     nudgeUntil = 0;
@@ -95,7 +189,7 @@ namespace CocoaCave
             }
             if (nearest >= 0 && Data.nudge && first <= lantern.Radius)
             {
-                if (t-lastFind >= 45) { nudgeUntil = t + 2; lastFind = t; }
+                if (t-lastFind >= CocoaPod.NudgeDelay) { nudgeUntil = t + CocoaPod.NudgeDuration; lastFind = t; }
                 if (t < nudgeUntil) pods[nearest].Show(first,lantern.Radius,true);
             }
             sound.Mix(first,second,charging,dt);
@@ -103,6 +197,7 @@ namespace CocoaCave
 
         void LateUpdate()
         {
+            if (State == Phase.Tutorial || State == Phase.Leaving) return;
             var p = cat.position;
             view.position = new Vector3(Mathf.Round(p.x*16)/16,Mathf.Round(p.y*16)/16,-10);
         }

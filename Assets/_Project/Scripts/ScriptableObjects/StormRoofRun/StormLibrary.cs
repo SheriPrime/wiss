@@ -5,6 +5,7 @@ namespace StormRoofRun
 {
     public sealed class StormLibrary : ScriptableObject
     {
+        public Briefings.BriefingContent briefing;
         public Texture2D atlas;
         public TextAsset map;
         public AudioClip[] clips;

@@ -23,6 +23,8 @@ namespace StormRoofRun
                 lib=ScriptableObject.CreateInstance<StormLibrary>();
                 AssetDatabase.CreateAsset(lib,Root+"Data/StormRoofRun/SO_StormLibrary.asset");
             }
+            lib.briefing=Load<Briefings.BriefingContent>(Root+"Data/Briefing/StormRoofRun.asset");
+            if(!lib.briefing)throw new Exception("Missing Storm Roof Run tutorial");
             lib.atlas=Load<Texture2D>(Root+"Art/Sprites/StormRoofRun/Atlas.png");
             lib.map=Load<TextAsset>(Root+"Data/StormRoofRun/Manifests/Atlas.json");
             lib.seeds=Load<Sprite>(Root+"Art/Sprites/StormRoofRun/IconSeeds.png");

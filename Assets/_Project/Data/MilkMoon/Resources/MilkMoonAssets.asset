@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: MilkMoonAssets
   m_EditorClassIdentifier: Assembly-CSharp::MilkMoon.MilkMoonAssets
   song: {fileID: 11400000, guid: 4cda3d546871d385e92b98defee6edd3, type: 2}
+  briefing: {fileID: 11400000, guid: b63c0790f90633d678ea64b0a4e1d890, type: 2}
   font: {fileID: 11400000, guid: 140be0667894eb601870da5724ee7e3c, type: 2}
   cow:
   - {fileID: 2015123637, guid: 689c19fccf3ad0379a926413eb96470f, type: 3}

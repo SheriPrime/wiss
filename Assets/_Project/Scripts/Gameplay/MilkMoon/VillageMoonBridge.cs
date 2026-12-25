@@ -28,6 +28,12 @@ namespace MilkMoon
                 data.returnPending=false;saver.Capture();MilkMoonRewards.Save();
             }
             Deliver();
+            var request = MilkMoonSession.ReturnToFeed;
+            if (request != null && request.village == gameObject.scene.name)
+            {
+                MilkMoonSession.ReturnToFeed = null;
+                if (cow && DayNight.WorldClock.IsNight && !DayNight.WorldClock.Used) cow.RestoreFeed(inventory, request);
+            }
             string notice=MilkMoonSession.ReturnNotice;
             MilkMoonSession.ReturnNotice=null;
             if(notice==null&&MilkMoonRewards.PendingCount>0)notice="Your milk is safe. Make a little room in your bag.";

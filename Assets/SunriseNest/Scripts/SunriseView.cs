@@ -52,22 +52,31 @@ namespace SunriseNest
                 shadow.transform.position=new Vector2(Mathf.Lerp(-29,0,1+local/cloud.warnSeconds),-2);
                 Alpha(shadow,.46f*(1-Mathf.SmoothStep(0,1,local/cloud.duration)));
             }
-            for(int i=0;i<active.mirrors.Length;i++)
+            DrawPieces(active,board,selected,trace,exposure,t,game.Round.minLight,game.Index==0&&elapsed<1.6f,elapsed);
+            DrawLight(board,prior,trace,t,reduce);
+        }
+        public void DrawPieces(RoundLayout layout,Board board,Mirror selected,Trace trace,float exposure,
+            float t,float minLight,bool pulseFirst=false,float elapsed=0)
+        {
+            bool reduce=M.ReduceGlow;
+            float gain=reduce?.35f:1;
+            var nests=layout.nests;
+            for(int i=0;i<layout.mirrors.Length;i++)
             {
                 int f=(int)board.angles[i]/15;
-                var mirror=active.mirrors[i];
+                var mirror=layout.mirrors[i];
                 mirror.plate.sprite=plates[f];
                 mirror.outline.sprite=edges[f];
-                bool pulse=i==0&&game.Index==0&&elapsed<1.6f;
+                bool pulse=i==0&&pulseFirst;
                 mirror.outline.enabled=pulse||(selected&&selected.index==i);
                 Alpha(mirror.outline,pulse?.62f+.37f*gain*Mathf.Sin(elapsed*3.93f):1);
             }
-            foreach(var g in active.glints){g.enabled=trace.split&&g.transform.position.y<board.max.y;g.sprite=sparkles[(int)(t*5)%4];}
+            foreach(var g in layout.glints){g.enabled=trace.split&&g.transform.position.y<board.max.y;g.sprite=sparkles[(int)(t*5)%4];}
             for(int i=0;i<nests.Length;i++)
             {
                 var n=nests[i];
                 float w=exposure,age=t-n.hatched;
-                bool lit=trace.light[i]>=game.Round.minLight;
+                bool lit=trace.light[i]>=minLight;
                 bool done=w>=1;
                 n.bird.sprite=done?chicks[(int)(age*3)%4]:eggs[!lit?0:w<.3?1:w<.85?2:w<.92?3:w<.96?4:5];
                 n.bird.transform.localPosition=Vector2.up*(done?.14f+.6f*Mathf.Sin(Mathf.PI*Mathf.Clamp01(age/.55f)):0);
@@ -76,14 +85,13 @@ namespace SunriseNest
                 n.puff.enabled=!reduce&&age<.65f;
                 if(n.puff.enabled)n.puff.sprite=puffs[(int)(age*7.5f)];
             }
-            DrawLight(board,prior,trace,t,reduce);
         }
         public void DrawLight(Board board,Trace prior,Trace trace,float t,bool reduce)
         {
             float blend=Mathf.Clamp01((t-Time.fixedTime)/Time.fixedDeltaTime);
             int used=0;
             bool guide=SunriseSettings.Guide;
-            int boardTargets=active.mirrors.Length+active.glints.Length;
+            int boardTargets=board.mirrors.Length+board.jars.Length;
             for(int i=0;i<beams.Length;i++)
             {
                 var beam=beams[i];
@@ -104,7 +112,7 @@ namespace SunriseNest
                 if(!guide)continue;
                 // A nest absorbs light. Continue only the dotted guide to the next obstacle.
                 if(line.hit>=0&&line.hit<boardTargets)continue;
-                if(line.hit>=boardTargets&&line.hit<boardTargets+nests.Length)
+                if(line.hit>=boardTargets&&line.hit<boardTargets+board.eggs.Length)
                 {
                     var direction=d.normalized;
                     a=b;

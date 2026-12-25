@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8911c89ad1f32b580b0ca9c74cc4d09f, type: 3}
   m_Name: StormLibrary
   m_EditorClassIdentifier: Assembly-CSharp::StormRoofRun.StormLibrary
+  briefing: {fileID: 11400000, guid: 21b7b132ca77b2a79b6b3ae74391e563, type: 2}
   atlas: {fileID: 2800000, guid: 6989b6d594e301852929b9f7c8d0db40, type: 3}
   map: {fileID: 4900000, guid: 1d9038881abd3ab129b9073a06dc63dc, type: 3}
   clips:

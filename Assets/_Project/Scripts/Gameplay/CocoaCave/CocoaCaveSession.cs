@@ -17,15 +17,47 @@ namespace CocoaCave
 
     public static class CocoaCaveSession
     {
-        public const int Pod = 6, Chocolate = 7, Goal = 10;
+        public const int Pod = 6, Chocolate = 7, Goal = 10, Reward = 2;
         public static CocoaSaveData Data => GameSession.Data.cocoaCave ??= new CocoaSaveData();
-        // LevelLoader captures the village position and confiner before travel.
-        public static void Enter(LevelLoader loader)
+        // Transient dialogue and travel state never enters the save.
+        internal sealed class Invitation
         {
-            Data.returnScene = loader.gameObject.scene.name;
-            Data.visits++;
+            public string village, message;
+            public bool raw, flip, rejected;
+            public Vector3 portrait;
+            public bool Help => message != null;
+        }
+        internal static Invitation Incoming, Returning;
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void Reset() => Incoming = Returning = null;
+
+        internal static bool Enter(LevelLoader loader, ForagerInteractable npc, string message = null)
+        {
+            if (!loader || GameplayState.Transitioning || Data.quest == ForagerCocoaQuest.NotStarted) return false;
+            Incoming = new Invitation {
+                village = loader.gameObject.scene.name, raw = npc.returnRawPods, message = message,
+                flip = npc.face.flipX, portrait = npc.panel.portrait.rectTransform.localScale
+            };
             MilkMoon.MilkMoonRewards.SyncInventory(UnityEngine.Object.FindAnyObjectByType<InventoryController>());
             loader.LoadScene("CocoaCave");
+            if (GameplayState.Transitioning) return true;
+            Incoming = null;
+            return false;
+        }
+
+        internal static bool BeginVisit(Invitation request)
+        {
+            if (request.Help || Data.quest == ForagerCocoaQuest.NotStarted) return false;
+            string previousScene = Data.returnScene;
+            bool hesitated = Data.hesitated;
+            Data.returnScene = request.village;
+            Data.hesitated = true;
+            Data.visits++;
+            if (GameSession.Save()) return true;
+            Data.visits--;
+            Data.hesitated = hesitated;
+            Data.returnScene = previousScene;
+            return false;
         }
 
         public static void StowPending(InventoryController bag)
@@ -41,7 +73,7 @@ namespace CocoaCave
             if (Data.quest != ForagerCocoaQuest.Active || Data.Count != Goal) return false;
             var model = new InventoryModel(bag.slotCount);
             model.Restore(bag.GetInventoryItems(), MilkMoon.MilkMoonAssets.Load().StackLimit);
-            if (!model.TryRemoveItem(Pod, Goal) || !model.TryAdd(raw ? Pod : Chocolate, 2, 99)) return false;
+            if (!model.TryRemoveItem(Pod, Goal) || !model.TryAdd(raw ? Pod : Chocolate, Reward, 99)) return false;
             bag.SetInventoryItems(model.Snapshot());
             Data.quest = ForagerCocoaQuest.Complete;
             SaveController.SaveBeforeTravel();

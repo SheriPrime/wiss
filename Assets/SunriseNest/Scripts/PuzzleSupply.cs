@@ -16,6 +16,7 @@ namespace SunriseNest
         bool keyboard;
         Vector2 original,offset;
         float angle;
+        public Vector2 Shelf(int index)=>shelf[index];
         public bool Holding=>selected>=0;
         public bool Invalid {get;private set;}
         public bool Turning=>Holding&&selected<mirrors;
@@ -45,7 +46,7 @@ namespace SunriseNest
             }
         }
         public void Bind(Board b)=>board=b;
-        int Pick(Vector2 p)
+        public int Pick(Vector2 p)
         {
             int best=-1;
             float distance=1.1f;
@@ -101,6 +102,14 @@ namespace SunriseNest
             selected=-1;
             Invalid=false;
         }
+        public void Turn(int index,int steps) => board.angles[index]=(board.angles[index]+360+steps*15)%360;
+
+        public void Nudge(Vector2 dir,float dt,bool fine)
+        {
+            Vector2 p=(Vector2)pieces[selected].position+dir*dt*(fine?1:6);
+            Move(new Vector2(Mathf.Clamp(p.x,-13.4f,13.4f),Mathf.Clamp(p.y,-6.7f,1.65f)));
+        }
+
         public bool Handle()
         {
             Vector2 cursor=camera.ScreenToWorldPoint(Input.mousePosition);
@@ -115,7 +124,7 @@ namespace SunriseNest
                 if(hit<0)return false;
                 if(Input.GetMouseButtonDown(1)&&hit<mirrors)
                 {
-                    board.angles[hit]=(board.angles[hit]+345)%360;
+                    Turn(hit,-1);
                     return true;
                 }
                 if(!Input.GetMouseButtonDown(0))return false;
@@ -125,14 +134,12 @@ namespace SunriseNest
             if(Input.GetKeyDown(KeyCode.Escape)){Drop(true);return true;}
             if(Turning)
             {
-                int step=Input.GetKeyDown(KeyCode.Q)?15:Input.GetKeyDown(KeyCode.E)||Input.GetMouseButtonDown(1)?-15:0;
-                board.angles[selected]=(board.angles[selected]+360+step)%360;
+                Turn(selected,Input.GetKeyDown(KeyCode.Q)?1:Input.GetKeyDown(KeyCode.E)||Input.GetMouseButtonDown(1)?-1:0);
             }
             if(keyboard)
             {
                 Vector2 dir=new Vector2(Input.GetAxisRaw("Horizontal"),Input.GetAxisRaw("Vertical"));
-                Vector2 p=(Vector2)pieces[selected].position+dir*Time.deltaTime*(Input.GetKey(KeyCode.LeftShift)?1:6);
-                Move(new Vector2(Mathf.Clamp(p.x,-13.4f,13.4f),Mathf.Clamp(p.y,-6.7f,1.65f)));
+                Nudge(dir,Time.deltaTime,Input.GetKey(KeyCode.LeftShift));
                 if(Input.GetKeyDown(KeyCode.Return)&&!Invalid)Drop();
             }
             else
