@@ -38,7 +38,9 @@ The furnace at home needs **one wood** for fuel and **one each of wheat, milk, e
 
 **Earn coins at Honeywick’s bakery.** Press **E** at the baker’s counter to sell wheat for 2 coins, an egg or milk for 3, or Moon Milk, a spare cocoa pod or chocolate for 5. Sell one extra wheat and one extra egg to afford sugar. The baker leaves you the forager’s quest pods and your last cocoa pod or chocolate for the cake.
 
-Back home, press **E** at the furnace. If you're missing ingredients, the fire stays lit and the prompt lists what you still need. Once baking starts, wait **30 seconds** and press **E** again to collect the cake.
+Back home, press **E** at the furnace. If you're missing ingredients, the fire stays lit and the prompt lists what you still need. With the full recipe, click or drag each ingredient to the bowl, or choose with **A/D** and add with **Space**. Hold **Space** or stir in circles, then drag the pan to the oven or press **Space**. Leaving with **Esc** before that point keeps the ingredients and the fire.
+
+The cake bakes for **30 seconds**. Hold and release **Space** or press and release on the tray to pipe optional icing swirls. You can also leave with **Esc** and check back with **E**. Press **E** when the cake is ready to collect it.
 
 ### Around the village
 

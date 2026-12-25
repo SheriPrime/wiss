@@ -1,0 +1,1354 @@
+fileFormatVersion: 2
+guid: 3f6f65ff154e99b758ca91279062a581
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6176110321221878314
+    second: Hearth_0
+  - first:
+      213: 4202404719813809715
+    second: Hearth_1
+  - first:
+      213: 6518848541423996108
+    second: Hearth_2
+  - first:
+      213: -7372539750381239285
+    second: Hearth_3
+  - first:
+      213: -4803809014963250658
+    second: Hearth_4
+  - first:
+      213: -4422310086201186722
+    second: Hearth_5
+  - first:
+      213: -7857572074573950141
+    second: Hearth_6
+  - first:
+      213: 5704981462970415284
+    second: Hearth_7
+  - first:
+      213: 733130372892989281
+    second: Hearth_8
+  - first:
+      213: -9131796410804170317
+    second: Hearth_9
+  - first:
+      213: -4739756941035401776
+    second: Hearth_10
+  - first:
+      213: 8089430339936339421
+    second: Hearth_11
+  - first:
+      213: -1336810723213089005
+    second: Hearth_12
+  - first:
+      213: -4721911654026467767
+    second: Hearth_13
+  - first:
+      213: -5049950442289438492
+    second: Hearth_14
+  - first:
+      213: -7483740802328017738
+    second: Hearth_15
+  - first:
+      213: -8460717565295397706
+    second: Hearth_16
+  - first:
+      213: 5889222049686102336
+    second: Hearth_17
+  - first:
+      213: -783824077043358396
+    second: Hearth_18
+  - first:
+      213: -7408201350555894320
+    second: Hearth_19
+  - first:
+      213: -2556543038900362546
+    second: Hearth_20
+  - first:
+      213: -7083702117879273302
+    second: Hearth_21
+  - first:
+      213: 5904253505398947899
+    second: Hearth_22
+  - first:
+      213: 5228531960538041701
+    second: Hearth_23
+  - first:
+      213: -6918954748161936869
+    second: Hearth_24
+  - first:
+      213: 7509211102874193727
+    second: Hearth_25
+  - first:
+      213: 670930709730605555
+    second: Hearth_26
+  - first:
+      213: 1320106188135746107
+    second: Hearth_27
+  - first:
+      213: -7010876347481780574
+    second: Hearth_28
+  - first:
+      213: -6120205872039851744
+    second: Hearth_29
+  - first:
+      213: -8461983683742288014
+    second: Hearth_30
+  - first:
+      213: 7841001099499588851
+    second: Hearth_31
+  - first:
+      213: -6521842526836043622
+    second: Hearth_32
+  - first:
+      213: 1197527002079973712
+    second: Hearth_33
+  - first:
+      213: 8531809922126002548
+    second: Hearth_34
+  - first:
+      213: 9202571284369567235
+    second: Hearth_35
+  - first:
+      213: -8547428750231182485
+    second: Hearth_36
+  - first:
+      213: -5666291963299048239
+    second: Hearth_37
+  - first:
+      213: -8958930063293508264
+    second: Hearth_38
+  - first:
+      213: 1151382697653082756
+    second: Hearth_39
+  - first:
+      213: -4140377179827036066
+    second: Hearth_40
+  - first:
+      213: -2308963611260596568
+    second: Hearth_41
+  - first:
+      213: -5772248425800388875
+    second: Hearth_42
+  - first:
+      213: 6885923003956331805
+    second: Hearth_43
+  - first:
+      213: 6650886179764203079
+    second: Hearth_44
+  - first:
+      213: 4297229654352219752
+    second: Hearth_45
+  - first:
+      213: 924565572586368388
+    second: Hearth_46
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Hearth_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 751
+        width: 482
+        height: 272
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6dd32f1a26c0a4aa0800000000000000
+      internalID: -6176110321221878314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hearth_1
+      rect:
+        serializedVersion: 2
+        x: 485
+        y: 751
+        width: 482
+        height: 272
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3365deec3d0f15a30800000000000000
+      internalID: 4202404719813809715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hearth_2
+      rect:
+        serializedVersion: 2
+        x: 969
+        y: 1017
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ccc8628c53a977a50800000000000000
+      internalID: 6518848541423996108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hearth_3
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 714
+        width: 146
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b04441e882a7fa990800000000000000
+      internalID: -7372539750381239285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hearth_4
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 738
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1adb4e0721755db0800000000000000
+      internalID: -4803809014963250658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hearth_5
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 738
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e56e951386cc0a2c0800000000000000
+      internalID: -4422310086201186722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hearth_6
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 738
+        width: 15
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3439df154db44f290800000000000000
+      internalID: -7857572074573950141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hearth_7
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 732
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b83a8e0a6a2c2f40800000000000000
+      internalID: 5704981462970415284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hearth_8
+      rect:
+        serializedVersion: 2
+        x: 211
+        y: 735
+        width: 82
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 167165a903a9c2a00800000000000000
+      internalID: 733130372892989281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hearth_9
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 719
+        width: 102
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b194d4fb87554180800000000000000
+      internalID: -9131796410804170317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hearth_10
+      rect:
+        serializedVersion: 2
+        x: 399
+        y: 726
+        width: 100
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0dd84e7ac20093eb0800000000000000
+      internalID: -4739756941035401776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hearth_11
+      rect:
+        serializedVersion: 2
+        x: 501
+        y: 726
+        width: 100
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd54c27d80e634070800000000000000
+      internalID: 8089430339936339421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hearth_12
+      rect:
+        serializedVersion: 2
+        x: 603
+        y: 726
+        width: 100
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31763fedab1b27de0800000000000000
+      internalID: -1336810723213089005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hearth_13
+      rect:
+        serializedVersion: 2
+        x: 706
+        y: 647
+        width: 82
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 946a9f05e56687eb0800000000000000
+      internalID: -4721911654026467767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hearth_14
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 647
+        width: 82
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e0e20a14d8fae9b0800000000000000
+      internalID: -5049950442289438492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hearth_15
+      rect:
+        serializedVersion: 2
+        x: 878
+        y: 647
+        width: 82
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b4442e0469642890800000000000000
+      internalID: -7483740802328017738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hearth_16
+      rect:
+        serializedVersion: 2
+        x: 963
+        y: 732
+        width: 22
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b4f8af733e759a80800000000000000
+      internalID: -8460717565295397706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hearth_17
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 621
+        width: 70
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04120f27048bab150800000000000000
+      internalID: 5889222049686102336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hearth_18
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 623
+        width: 82
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 445ae61a72c4f15f0800000000000000
+      internalID: -783824077043358396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hearth_19
+      rect:
+        serializedVersion: 2
+        x: 157
+        y: 621
+        width: 70
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ddfb8b3f18c03990800000000000000
+      internalID: -7408201350555894320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hearth_20
+      rect:
+        serializedVersion: 2
+        x: 229
+        y: 623
+        width: 82
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec2a859b6a5558cd0800000000000000
+      internalID: -2556543038900362546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hearth_21
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 606
+        width: 28
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa8af117472a1bd90800000000000000
+      internalID: -7083702117879273302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hearth_22
+      rect:
+        serializedVersion: 2
+        x: 365
+        y: 606
+        width: 26
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b30c825f74f10f150800000000000000
+      internalID: 5904253505398947899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hearth_23
+      rect:
+        serializedVersion: 2
+        x: 402
+        y: 605
+        width: 39
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56d85acbd1a7f8840800000000000000
+      internalID: 5228531960538041701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hearth_24
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 607
+        width: 35
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b123ec2905feaff90800000000000000
+      internalID: -6918954748161936869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hearth_25
+      rect:
+        serializedVersion: 2
+        x: 494
+        y: 606
+        width: 31
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3f4c3a66b3163860800000000000000
+      internalID: 7509211102874193727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hearth_26
+      rect:
+        serializedVersion: 2
+        x: 539
+        y: 607
+        width: 30
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f9b46efcef9f4900800000000000000
+      internalID: 670930709730605555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hearth_27
+      rect:
+        serializedVersion: 2
+        x: 578
+        y: 610
+        width: 102
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3a40a97595f15210800000000000000
+      internalID: 1320106188135746107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hearth_28
+      rect:
+        serializedVersion: 2
+        x: 684
+        y: 589
+        width: 102
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ae09207b1d54be90800000000000000
+      internalID: -7010876347481780574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hearth_29
+      rect:
+        serializedVersion: 2
+        x: 789
+        y: 623
+        width: 88
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0290ec48f29a01ba0800000000000000
+      internalID: -6120205872039851744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hearth_30
+      rect:
+        serializedVersion: 2
+        x: 879
+        y: 623
+        width: 88
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 277b3635caef09a80800000000000000
+      internalID: -8461983683742288014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hearth_31
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 565
+        width: 88
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fcce13e4f4d0dc60800000000000000
+      internalID: 7841001099499588851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hearth_32
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 565
+        width: 76
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a90d6eaa6c2cd75a0800000000000000
+      internalID: -6521842526836043622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hearth_33
+      rect:
+        serializedVersion: 2
+        x: 185
+        y: 565
+        width: 72
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0515aefa6787e9010800000000000000
+      internalID: 1197527002079973712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hearth_34
+      rect:
+        serializedVersion: 2
+        x: 275
+        y: 567
+        width: 76
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4793973bbe3176670800000000000000
+      internalID: 8531809922126002548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hearth_35
+      rect:
+        serializedVersion: 2
+        x: 373
+        y: 566
+        width: 72
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30eee0963d916bf70800000000000000
+      internalID: 9202571284369567235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hearth_36
+      rect:
+        serializedVersion: 2
+        x: 451
+        y: 566
+        width: 38
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b63628f76de616980800000000000000
+      internalID: -8547428750231182485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hearth_37
+      rect:
+        serializedVersion: 2
+        x: 492
+        y: 571
+        width: 32
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d4d8ed0b794d51b0800000000000000
+      internalID: -5666291963299048239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hearth_38
+      rect:
+        serializedVersion: 2
+        x: 527
+        y: 571
+        width: 33
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85592d9e29c7ba380800000000000000
+      internalID: -8958930063293508264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hearth_39
+      rect:
+        serializedVersion: 2
+        x: 563
+        y: 571
+        width: 33
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48a942696788aff00800000000000000
+      internalID: 1151382697653082756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hearth_40
+      rect:
+        serializedVersion: 2
+        x: 599
+        y: 531
+        width: 16
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e50a64044ec6a86c0800000000000000
+      internalID: -4140377179827036066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hearth_41
+      rect:
+        serializedVersion: 2
+        x: 617
+        y: 556
+        width: 88
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ae428734d9e4ffd0800000000000000
+      internalID: -2308963611260596568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hearth_42
+      rect:
+        serializedVersion: 2
+        x: 708
+        y: 553
+        width: 80
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fe2cd0b3aad4efa0800000000000000
+      internalID: -5772248425800388875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hearth_43
+      rect:
+        serializedVersion: 2
+        x: 791
+        y: 521
+        width: 98
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1502892d76bf8f50800000000000000
+      internalID: 6885923003956331805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hearth_44
+      rect:
+        serializedVersion: 2
+        x: 892
+        y: 563
+        width: 25
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74e666a1eb1bc4c50800000000000000
+      internalID: 6650886179764203079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hearth_45
+      rect:
+        serializedVersion: 2
+        x: 921
+        y: 532
+        width: 30
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86e40f95a93d2ab30800000000000000
+      internalID: 4297229654352219752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hearth_46
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 465
+        width: 278
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48de09d5d77b4dc00800000000000000
+      internalID: 924565572586368388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Hearth_0: -6176110321221878314
+      Hearth_1: 4202404719813809715
+      Hearth_10: -4739756941035401776
+      Hearth_11: 8089430339936339421
+      Hearth_12: -1336810723213089005
+      Hearth_13: -4721911654026467767
+      Hearth_14: -5049950442289438492
+      Hearth_15: -7483740802328017738
+      Hearth_16: -8460717565295397706
+      Hearth_17: 5889222049686102336
+      Hearth_18: -783824077043358396
+      Hearth_19: -7408201350555894320
+      Hearth_2: 6518848541423996108
+      Hearth_20: -2556543038900362546
+      Hearth_21: -7083702117879273302
+      Hearth_22: 5904253505398947899
+      Hearth_23: 5228531960538041701
+      Hearth_24: -6918954748161936869
+      Hearth_25: 7509211102874193727
+      Hearth_26: 670930709730605555
+      Hearth_27: 1320106188135746107
+      Hearth_28: -7010876347481780574
+      Hearth_29: -6120205872039851744
+      Hearth_3: -7372539750381239285
+      Hearth_30: -8461983683742288014
+      Hearth_31: 7841001099499588851
+      Hearth_32: -6521842526836043622
+      Hearth_33: 1197527002079973712
+      Hearth_34: 8531809922126002548
+      Hearth_35: 9202571284369567235
+      Hearth_36: -8547428750231182485
+      Hearth_37: -5666291963299048239
+      Hearth_38: -8958930063293508264
+      Hearth_39: 1151382697653082756
+      Hearth_4: -4803809014963250658
+      Hearth_40: -4140377179827036066
+      Hearth_41: -2308963611260596568
+      Hearth_42: -5772248425800388875
+      Hearth_43: 6885923003956331805
+      Hearth_44: 6650886179764203079
+      Hearth_45: 4297229654352219752
+      Hearth_46: 924565572586368388
+      Hearth_5: -4422310086201186722
+      Hearth_6: -7857572074573950141
+      Hearth_7: 5704981462970415284
+      Hearth_8: 733130372892989281
+      Hearth_9: -9131796410804170317
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
