@@ -62,6 +62,10 @@ namespace CocoaCave
 
         public static void StowPending(InventoryController bag)
         {
+            // Older saves could bake a collected pod before the trade. Count each pickup once,
+            // including any pods already waiting for room in the bag.
+            if (Data.quest == ForagerCocoaQuest.Active)
+                Data.pending = Math.Max(Data.pending, Data.Count - bag.Model.Count(Pod));
             if (Data.pending <= 0 || !bag.AddItem(Pod, Data.pending)) return;
             Data.pending = 0;
             MilkMoon.MilkMoonRewards.SyncInventory(bag);

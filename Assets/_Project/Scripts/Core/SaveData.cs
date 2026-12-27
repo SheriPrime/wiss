@@ -4,7 +4,8 @@ using UnityEngine;
 [System.Serializable]
 public class SaveData
 {
-    public int version = 6;
+    public const int CurrentVersion = 6;
+    public int version = CurrentVersion;
     public SunriseNest.SunriseSave sunrise = new SunriseNest.SunriseSave();
     public DayNight.WorldClockSave worldClock = new DayNight.WorldClockSave();
     public CocoaCave.CocoaSaveData cocoaCave = new CocoaCave.CocoaSaveData();

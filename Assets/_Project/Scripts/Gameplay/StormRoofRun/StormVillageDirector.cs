@@ -26,22 +26,25 @@ namespace StormRoofRun
         void OnDisable()
         {
             SaveController.Restored-=Restore;
-            if(bag) bag.Changed-=Deliver;
+            if(bag) bag.Changed-=Refill;
             if(ownsModal) GameplayState.ModalOpen=false;
             if(decor)decor.localPosition=decorOrigin;
         }
         void Restore(SaveController saver)
         {
             if(saver.gameObject.scene!=gameObject.scene)return;
-            if(bag)bag.Changed-=Deliver;
+            if(bag)bag.Changed-=Refill;
             bag=FindAnyObjectByType<InventoryController>();
             if(!bag)return;
-            bag.Changed+=Deliver;
-            Deliver();
+            bag.Changed+=Refill;
             if(Data.pending>0)
             {
+                Deliver(false);
                 GameSession.Save();
-                ItemPickupUIController.instance?.ShowPopup("Seeds saved! Make room in your bag.",library.seeds);
+                if(Data.pending>0)
+                    ItemPickupUIController.instance?.ShowPopup(bag.Model.Count(StormSave.Seeds)>0
+                        ? "Extra seeds saved for later planting."
+                        : "Seeds saved! Make room in your bag.",library.seeds);
             }
             if(StartRejected)
             {
@@ -51,11 +54,12 @@ namespace StormRoofRun
             neighbour.gameObject.SetActive(Data.introduced);
             ready=true;
         }
-        void Deliver()
+        // Changed can fire mid-plant. The next world save captures seeds and crops together.
+        void Refill()=>Deliver(true);
+        void Deliver(bool refill)
         {
-            int n=Data.Deliver(bag);
+            int n=Data.Deliver(bag,refill);
             if(n==0)return;
-            GameSession.Save();
             ItemPickupUIController.instance?.ShowPopup("Wheat Seeds x"+n,library.seeds);
             sound?.Play("seeds_gain");
         }

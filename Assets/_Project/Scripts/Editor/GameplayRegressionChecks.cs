@@ -114,6 +114,83 @@ public static class GameplayRegressionChecks
         Require(inventory.GetInventoryItems().Count == expected.Count && farming.Capture().Count == 1 && chop.Capture().Count == 1, "Save/load restores inventory and world together");
         yield return null;
         Require(RewardCount() == before + 1, "Reload keeps one wood across pickups and inventory");
+        CheckSeedOverflow(inventory, farming, saver);
+        CheckTravelSaveFailure();
+    }
+
+    static void CheckTravelSaveFailure()
+    {
+        const string key = "Wissgame.TestSavePath";
+        string previous = SessionState.GetString(key, "");
+        Require(!string.IsNullOrEmpty(previous), "Use an isolated Play Mode save");
+        string path = Path.Combine(Path.GetTempPath(), "wiss-travel-" + Guid.NewGuid().ToString("N") + ".json");
+        const string future = "{\"version\":999,\"inventoryItems\":[]}";
+        var current = GameSession.Data;
+        try
+        {
+            // Simulate a newer game replacing the primary after this session loaded.
+            File.WriteAllText(path, future);
+            File.WriteAllText(path + ".bak", JsonUtility.ToJson(new SaveData { coins = 37 }));
+            SessionState.SetString(key, path);
+            var loader = UnityEngine.Object.FindAnyObjectByType<LevelLoader>();
+            float scale = Time.timeScale;
+            loader.LoadScene("home");
+            Require(!GameplayState.WorldInputBlocked && Time.timeScale == scale, "Failed travel leaves input and clock alone");
+            Require(!GameSession.Reload() && GameSession.NewerSave && !GameSession.CanContinue &&
+                ReferenceEquals(current, GameSession.Data), "Newer primary blocks backup fallback");
+            Require(!GameSession.Save() && File.ReadAllText(path) == future, "Reload and autosave preserve newer primary");
+        }
+        finally
+        {
+            SessionState.SetString(key, previous);
+            GameSession.Reload();
+            File.Delete(path);
+            File.Delete(path + ".bak");
+        }
+    }
+
+    static void CheckSeedOverflow(InventoryController bag, TilemapFarming farm, SaveController saver)
+    {
+        const int seeds = StormRoofRun.StormSave.Seeds;
+        int total = bag.Model.Capacity * 99;
+        int SeedCount() => bag.Model.Count(seeds) + GameSession.Data.storm.pending;
+        bag.SetInventoryItems(new List<InventorySaveData>());
+        GameSession.Data.storm.pending = total;
+        GameSession.Data.storm.Deliver(bag);
+        Require(bag.GetInventoryItems().Count == bag.Model.Capacity - 6 && SeedCount() == total,
+            "Seed rewards keep space for the furnace ingredients");
+
+        // Simulate an old save with every stack occupied and every plot planted.
+        GameSession.Data.storm.pending = 0;
+        bag.SetInventoryItems(new List<InventorySaveData>());
+        Require(bag.AddItem(seeds, total), "Fill legacy bag with seeds");
+        farm.Restore(null);
+        foreach (var cell in farm.soilTilemap.cellBounds.allPositionsWithin)
+        {
+            if (!farm.soilTilemap.HasTile(cell)) continue;
+            farm.player.position = farm.soilTilemap.GetCellCenterWorld(cell);
+            Require(farm.TryInteract(), "Plant legacy plot");
+        }
+        var planted = farm.Capture();
+        Require(planted.Count > 0 && SeedCount() == total - planted.Count, "One seed per plot");
+        foreach (var crop in planted) crop.stage = farm.wheatCrop.growthTiles.Length - 1;
+        farm.Restore(planted);
+        Require(saver.TrySaveGame(), "Save saturated seed bag");
+        saver.LoadGame();
+        saver.LoadGame();
+        Require(SeedCount() == total - planted.Count && GameSession.Data.storm.pending > 0, "Recover seeds once");
+        farm.player.position = farm.soilTilemap.GetCellCenterWorld(planted[0].cell);
+        Require(farm.TryInteract() && bag.Model.Count(farm.wheatCrop.harvestItemId) == farm.wheatCrop.harvestYield,
+            "Harvest from a recovered seed bag");
+        Require(bag.AddItem(3) && bag.AddItem(1) && bag.AddItem(2) && bag.AddItem(Honeywick.MarketCounter.Sugar)
+            && bag.AddItem(CocoaCave.CocoaCaveSession.Pod), "All remaining ingredients fit alongside wheat");
+        int pending = GameSession.Data.storm.pending;
+        Require(bag.TryRemoveItem(seeds, 99) && GameSession.Data.storm.pending == pending - 99,
+            "Refill an emptied seed stack from stored rewards");
+        Require(saver.TrySaveGame(), "Save recovered inventory");
+        saver.LoadGame();
+        Require(SeedCount() == total - planted.Count - 99 && farm.Capture().Count == planted.Count - 1,
+            "Reload preserves seed and crop totals");
     }
 
     [MenuItem("Tools/Wissgame/Run Regression Checks")]
@@ -242,6 +319,13 @@ public static class GameplayRegressionChecks
             Require(!SaveFileStore.TryRead(path, out _), "Corrupt primary rejected");
             Require(SaveFileStore.Write(path, data), "Repair primary");
             Require(SaveFileStore.TryRead(path + ".bak", out backup) && backup.coins == 5, "Corrupt primary does not replace backup");
+            string originalBackup = File.ReadAllText(path + ".bak");
+            const string future = "{\"version\":999,\"newBag\":{}}";
+            File.WriteAllText(path, future);
+            Require(!SaveFileStore.TryRead(path, out _, out bool newer) && newer, "Recognize future save without legacy inventory");
+            Require(!SaveFileStore.Write(path, data) && !File.Exists(path + ".tmp") &&
+                File.ReadAllText(path) == future && File.ReadAllText(path + ".bak") == originalBackup,
+                "Protect newer primary and backup from stale writes");
         }
         finally { if (Directory.Exists(directory)) Directory.Delete(directory, true); }
     }

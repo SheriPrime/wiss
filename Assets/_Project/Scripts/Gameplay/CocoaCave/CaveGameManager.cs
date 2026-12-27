@@ -85,7 +85,7 @@ namespace CocoaCave
             State = Phase.Leaving;
             request.rejected = rejected;
             Returning = request;
-            if (loader) loader.LoadScene(request.village);
+            if (loader) loader.LoadSceneWithRetry(request.village);
             else UnityEngine.SceneManagement.SceneManager.LoadScene(request.village);
         }
         void StartVisit()

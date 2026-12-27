@@ -276,14 +276,15 @@ namespace CocoaCave
             // Fill the inventory and carry a recovered ten-pod delivery across help and cancellation.
             var bag=Find<InventoryController>();
             Check(bag.AddItem(1,bag.slotCount*99),"Fill inventory");
-            Data.pending=Goal;
+            // An older save spent one of the ten collected pods before the trade.
+            Data.pending=Goal-1;
             Data.pods=(1<<Goal)-1;
             Data.motes=1;
             Data.visits=1;
             Data.singleVisit=Data.hesitated=true;
             SaveController.SaveBeforeTravel();
             Npc.Interact();
-            Check(Npc.panel.message.text.Contains("room"),"Pending dialogue");
+            Check(Data.pending==Goal && Npc.panel.message.text.Contains("room"),"Restore only the missing quest pod");
             await Help(true);
             string before=Snapshot();
             await Go();
@@ -305,6 +306,14 @@ namespace CocoaCave
                 await Choose("Start exploring");
             }
             finally { write.SetValue(null,original); }
+            Check(Game.State==CaveGameManager.Phase.Leaving && !GameplayState.Transitioning,
+                "Rejected visit waits for a successful save before returning");
+            // The retry prompt is IMGUI, outside the Input System events used by these checks.
+            var loader=Find<LevelLoader>();
+            var target=(string)typeof(LevelLoader).GetField("retryScene",System.Reflection.BindingFlags.NonPublic |
+                System.Reflection.BindingFlags.Instance).GetValue(loader);
+            Check(target=="EnterLobby","Village retry available");
+            loader.LoadSceneWithRetry(target);
             await Village();
             Check(before==Snapshot()&&!PlayerPrefs.HasKey(Seen)&&ItemPickupUIController.instance
                 .GetComponentsInChildren<TMPro.TMP_Text>().Any(t=>t.text.Contains("unavailable")),"Rejected visit rollback");

@@ -300,9 +300,10 @@ namespace SunriseNest
         public void Leave()
         {
             if(Teaching||State==Phase.Tutorial||GameplayState.Transitioning)return;
+            loader.LoadScene("EnterLobby");
+            if(!GameplayState.Transitioning)return;
             if(Paused)Resume();else panel.Close();
             SunriseSession.Reset();
-            loader.LoadScene("EnterLobby");
         }
         void OnDestroy()
         {

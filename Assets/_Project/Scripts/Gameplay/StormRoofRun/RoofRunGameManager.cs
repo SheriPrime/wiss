@@ -157,7 +157,7 @@ namespace StormRoofRun
         {
             if(Teaching||State==Phase.Leaving)return;
             State=Phase.Leaving;RestoreClock();
-            sound?.Mix(0,0,0); loader.LoadScene("EnterLobby");
+            sound?.Mix(0,0,0); loader.LoadSceneWithRetry("EnterLobby");
         }
         void Update()
         {

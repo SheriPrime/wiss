@@ -36,8 +36,17 @@ public class SaveController : MonoBehaviour
     public void LoadGame() { if (GameSession.Reload()) { Apply(GameSession.Data); Restored?.Invoke(this); } }
     public static bool SaveBeforeTravel()
     {
-        foreach (var controller in FindObjectsByType<SaveController>()) controller.Capture();
-        return GameSession.Save();
+        try
+        {
+            foreach (var controller in FindObjectsByType<SaveController>())
+                if (!controller.TryCapture()) return false;
+            return GameSession.Save();
+        }
+        catch (System.Exception error)
+        {
+            Debug.LogException(error);
+            return false;
+        }
     }
     void OnApplicationPause(bool paused) { if (paused && ready) SaveGame(); }
     void OnApplicationQuit() { if (ready && !savedForQuit) SaveGame(); }
@@ -85,7 +94,12 @@ public class SaveController : MonoBehaviour
 
     void Apply(SaveData data)
     {
-        if (inventory != null) inventory.SetInventoryItems(data.inventoryItems);
+        if (inventory != null)
+        {
+            inventory.SetInventoryItems(data.inventoryItems);
+            // Recover space before any Restored listener tries to deliver pending ingredients.
+            data.storm.ReserveIngredientSlots(inventory);
+        }
         var state = data.scenes.Find(s => s.scene == gameObject.scene.name);
         if (state == null) return;
         var player = GameObject.FindGameObjectWithTag("Player");

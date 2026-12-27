@@ -211,7 +211,21 @@ namespace MilkMoon
             if(!MilkMoonSession.Preview)
             {
                 var next=MilkMoonRewards.Begin(MilkMoonRewards.RetryWheat,Run.returnScene,Run.returnSpawnPoint,assets);
-                if(next==null){MilkMoonSession.ReturnNotice="Let's bring her some more wheat.";Back();return;}Run=next;
+                if(next==null)
+                {
+                    if(Run.status=="active")
+                    {
+                        // Back would cancel the song the player already paid for.
+                        Pause();
+                        panel.message.text=$"You need {MilkMoonRewards.RetryWheat} wheat to restart. Resume to keep singing.";
+                        panel.Select(0);
+                        return;
+                    }
+                    MilkMoonSession.ReturnNotice="Let's bring her some more wheat.";
+                    Back();
+                    return;
+                }
+                Run=next;
             }
             else Run=new RunRecord{runId="preview",wheatFed=MilkMoonRewards.RetryWheat};
             conductor.Stop();feedback.Stop();atmosphere.cow.Pause(false);Initialize(Run.wheatFed);conductor.Begin(assets.song,3);scheduled=true;
@@ -219,7 +233,7 @@ namespace MilkMoon
         public void Back()
         {
             if(Teaching || Run==null || GameplayState.Transitioning)return;MilkMoonRewards.Return(Run);conductor.Stop();feedback.Stop();panel.Close();
-            string target=string.IsNullOrEmpty(Run.returnScene)?"EnterLobby":Run.returnScene;MilkMoonSession.Preview=false;loader.LoadScene(target);
+            string target=string.IsNullOrEmpty(Run.returnScene)?"EnterLobby":Run.returnScene;MilkMoonSession.Preview=false;loader.LoadSceneWithRetry(target);
         }
         void OnApplicationFocus(bool focus) => Suspend(!focus);
         void OnApplicationPause(bool paused) => Suspend(paused);

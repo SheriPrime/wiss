@@ -89,6 +89,14 @@ public static class PlayCheckDayNight
         }
         kitchen.Stir(4);
         await Until(()=>!kitchen.Busy);
+        // A stale recipe must still respect the quest when the pan goes in.
+        var cocoa=CocoaCave.CocoaCaveSession.Data;
+        var originalQuest=cocoa.quest;
+        cocoa.quest=CocoaCave.ForagerCocoaQuest.Active;
+        kitchen.Bake();
+        Check(GameSession.Data.cakeReadyUtcTicks==0 && MilkMoon.MilkMoonRewards.Count(CocoaCave.CocoaCaveSession.Pod)==1,
+            "Baking cannot consume a reserved pod");
+        cocoa.quest=originalQuest;
         kitchen.Bake();
         kitchen.Leave();
         Check(MilkMoon.MilkMoonRewards.Count(CocoaCave.CocoaCaveSession.Pod)==0,"Pod consumed");

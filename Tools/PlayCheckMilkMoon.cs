@@ -210,11 +210,25 @@ public static class PlayCheckMilkMoon
                 Check(!Manager.Teaching && Manager.Run.runId!=run && Manager.Judge.Calm.Value==15
                     && MilkMoonRewards.Count(4)==0,"Pause retry");
             }
+            Manager.Pause();
+            var paid = Manager.Run;
+            var judge = Manager.Judge;
+            double position = Manager.conductor.SongTime;
+            await Click(Manager.panel,"Sing again");
+            Check(!GameplayState.Transitioning && Manager.State==MoonState.Paused && Manager.panel.IsOpen &&
+                Manager.Run==paid && MilkMoonRewards.Data.active==paid && paid.status=="active" &&
+                Manager.Judge==judge && Math.Abs(Manager.conductor.SongTime-position)<.00001 &&
+                MilkMoonRewards.Count(4)==0 && MilkMoonSession.ReturnNotice==null &&
+                Manager.panel.message.text.Contains("wheat") && Manager.panel.buttons[0].transform.Find("Focus").gameObject.activeSelf,
+                "Unaffordable retry keeps the paid song paused and selects Resume");
+            await Click(Manager.panel,"Resume");
+            Check(Manager.State!=MoonState.Paused && Manager.Run==paid && !Manager.panel.IsOpen,
+                "Resume after declining an unaffordable retry");
             Manager.Back();
             await Until(()=>Cow && !GameplayState.Transitioning);
             await Task.Delay(250);
         }
-        return "PASS: 2 and 3 wheat, rejected start, double confirmation, skipped start, focus, held key, Tap-only, Show me, retry exercise, auto advance and paid pause retry.";
+        return "PASS: 2 and 3 wheat, rejected start, double confirmation, skipped start, focus, held key, Tap-only, Show me, retry exercise, auto advance, paid retry and resume without wheat.";
     }
 
     static async Task<string> RunLoop()

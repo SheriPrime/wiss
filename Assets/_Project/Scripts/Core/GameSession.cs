@@ -6,6 +6,7 @@ public static class GameSession
 {
     private static SaveData data;
     private static bool canWrite = true;
+    public static bool NewerSave { get; private set; }
     public static event Action<int> CoinsChanged;
     public static string SavePath
     {
@@ -22,12 +23,19 @@ public static class GameSession
     public static SaveData Data { get { EnsureLoaded(); return data; } }
     public static int Coins => Data.coins;
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    static void Reset() { data = null; canWrite = true; CoinsChanged = null; }
+    static void Reset() { data = null; canWrite = true; NewerSave = false; CoinsChanged = null; }
 
     static bool TryLoadExisting(out SaveData loaded)
     {
         string path = SavePath;
-        if (SaveFileStore.TryRead(path, out loaded)) return true;
+        bool valid = SaveFileStore.TryRead(path, out loaded, out bool newerVersion);
+        NewerSave = newerVersion;
+        if (valid) return true;
+        if (newerVersion)
+        {
+            canWrite = false;
+            return false;
+        }
         // A deleted save starts a new game. Only recover a damaged primary.
         if (!File.Exists(path) || !SaveFileStore.TryRead(path + ".bak", out loaded)) return false;
         Debug.LogWarning("Recovered save from backup.");
@@ -39,7 +47,8 @@ public static class GameSession
         if (data != null || TryLoadExisting(out data)) return;
         canWrite = !File.Exists(SavePath);
         data = new SaveData();
-        if (!canWrite) Debug.LogError("Save and backup could not be loaded. Original files are preserved; automatic disk saves are disabled for this session.");
+        if (NewerSave) Debug.LogWarning("This save requires a newer version of the game. Both files are preserved.");
+        else if (!canWrite) Debug.LogError("Save and backup could not be loaded. Original files are preserved; automatic disk saves are disabled for this session.");
     }
 
     public static void StartFromMenu()
@@ -49,6 +58,7 @@ public static class GameSession
         {
             data = new SaveData();
             canWrite = true;
+            NewerSave = false;
         }
         EnsureLoaded();
     }
@@ -61,7 +71,8 @@ public static class GameSession
     public static bool StartNewGame()
     {
         string path = SavePath;
-        if (File.Exists(path))
+        bool archived = File.Exists(path);
+        if (archived)
         {
             // Keep an independent copy after the rolling .bak changes.
             string archive = path + "." + DateTime.UtcNow.ToString("yyyyMMdd-HHmmss-fff") + ".previous";
@@ -77,9 +88,10 @@ public static class GameSession
             }
         }
         var fresh = new SaveData();
-        if (!SaveFileStore.Write(path, fresh)) return false;
+        if (!SaveFileStore.Write(path, fresh, archived)) return false;
         data = fresh;
         canWrite = true;
+        NewerSave = false;
         return true;
     }
 

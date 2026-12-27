@@ -88,9 +88,16 @@ namespace Honeywick
             furnace.Interact();
             Require(GameSession.Data.cakeReadyUtcTicks == 0 && MilkMoon.MilkMoonRewards.Count(1) == 1, "Missing sugar");
             GameSession.Data.inventoryItems.Add(saved.Single(i => i.itemID == sugar));
+            var cocoa = GameSession.Data.inventoryItems.Single(i => i.itemID == CocoaCaveSession.Chocolate);
+            cocoa.itemID = CocoaCaveSession.Pod;
+            CocoaCaveSession.Data.quest = ForagerCocoaQuest.Active;
+            furnace.Interact();
+            Require(!Object.FindAnyObjectByType<HearthKitchen>() && !GameplayState.ModalOpen &&
+                MilkMoon.MilkMoonRewards.Count(CocoaCaveSession.Pod) == 1, "Quest pod cannot open the recipe");
+            cocoa.itemID = CocoaCaveSession.Chocolate;
             furnace.Interact();
             var kitchen = Object.FindAnyObjectByType<HearthKitchen>();
-            Require(kitchen && MilkMoon.MilkMoonRewards.Count(sugar) == 1, "Sugar reserved during preparation");
+            Require(kitchen && MilkMoon.MilkMoonRewards.Count(sugar) == 1, "Chocolate still works during the quest");
             deadline = Time.realtimeSinceStartupAsDouble + 15;
             for (int i = 0; i <= 5; i++)
             {

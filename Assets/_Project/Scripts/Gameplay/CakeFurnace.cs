@@ -16,6 +16,7 @@ public sealed class CakeFurnace : MonoBehaviour, IInteractable
     float messageUntil;
 
     static SaveData Data => GameSession.Data;
+    static bool PodsReserved => CocoaCaveSession.Data.quest == ForagerCocoaQuest.Active;
     internal int Roses { get; set; }
     internal static float SecondsLeft => Mathf.Clamp(
         (float)TimeSpan.FromTicks(Data.cakeReadyUtcTicks - DateTime.UtcNow.Ticks).TotalSeconds, 0, BakeSeconds);
@@ -98,7 +99,9 @@ public sealed class CakeFurnace : MonoBehaviour, IInteractable
         if (bag.Count(catalog.milkId) == 0) missing.Add("milk");
         if (bag.Count(catalog.wheatId) == 0) missing.Add("wheat");
         if (bag.Count(Honeywick.MarketCounter.Sugar) == 0) missing.Add("sugar (5 coins at the farm stall)");
-        if (bag.Count(cocoa) == 0) missing.Add("cocoa or chocolate");
+        if (cocoa == CocoaCaveSession.Pod && PodsReserved)
+            missing.Add("cocoa from the forager (bring 10 pods)");
+        else if (bag.Count(cocoa) == 0) missing.Add("cocoa or chocolate");
         if (missing.Count > 0)
             Show("Still need " + string.Join(", ", missing));
         else
@@ -116,7 +119,7 @@ public sealed class CakeFurnace : MonoBehaviour, IInteractable
     internal bool StartBake(bool pod)
     {
         // Prep is a preview. Charge the displayed recipe once, only when the pan goes in.
-        if (!Data.furnaceLit || Data.cakeReadyUtcTicks != 0) return false;
+        if (!Data.furnaceLit || Data.cakeReadyUtcTicks != 0 || (pod && PodsReserved)) return false;
         var bag = Bag();
         int cocoa = pod ? CocoaCaveSession.Pod : CocoaCaveSession.Chocolate;
         foreach (int id in new[] { Egg, catalog.milkId, catalog.wheatId, cocoa, Honeywick.MarketCounter.Sugar })

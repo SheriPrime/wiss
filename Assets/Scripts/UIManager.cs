@@ -113,6 +113,8 @@ public class UIManager : MonoBehaviour
         restarting = restart;
         heading.text = restart ? "New game?" : "Quit game?";
         message.text = restart ? "Start over? Your old save will be archived." : "Leave the village and close the game?";
+        if (restart && GameSession.NewerSave)
+            message.text = "Your save needs a newer version. Start over and archive it?";
         accept.gameObject.SetActive(true);
         accept.GetComponentInChildren<TMP_Text>().text = restart ? "Start over" : "Quit";
         Show(confirm, cancel, restart ? newGame : quit);
